@@ -426,7 +426,7 @@ async function showRailNotif(title,body){
 setInterval(()=>{fetch('https://raw.githubusercontent.com/shailuk2023-create/railradar/main/data.json?t='+Date.now()).catch(()=>fetch('data.json?t='+Date.now())).then(r=>r.json()).then(d=>{
  if(DATA && d.updated!==DATA.updated){
   const oldShifts=(DATA.shifts||[]).length, newShifts=(d.shifts||[]).length;
-  if(localStorage.getItem('rrNotif')==='1')showRailNotif(newShifts>oldShifts?'Nayi Shift Update':'RailRadar Update','Naye sawal update ho gaye hain: '+d.updated);
+  if(newShifts>oldShifts&&localStorage.getItem('rrNotif')==='1')showRailNotif('Nayi Shift Update','Nayi shift ke sawal aa gaye hain: '+d.updated);
   setTimeout(()=>location.reload(),800);
  }
 }).catch(()=>{})},60000);
