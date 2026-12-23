@@ -276,11 +276,7 @@ function home(noPush){document.body.classList.remove('inner');if(!noPush)navPush
     <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
       <img src="${e.img}" alt="${e.name}"><h2>${e.name}</h2><p>${e.sub}</p>
       <span class="badge ${e.live?'live':'soon'}">${e.live?'● LIVE — Sawal Update Ho Rahe Hain':'Coming Soon'}</span>
-    </div>`).join('')+'</div>'+`<div class="card" style="margin-top:18px"><h3 style="margin:0 0 4px">App Settings</h3>
-<div class="setting-row"><div><b>Notifications</b><div style="color:#475569;font-size:14px">Nayi shift update par notification</div></div>
-<label class="switch"><input type="checkbox" id="notifToggle" onchange="toggleNotif(this)"><span class="slider"></span></label></div>
-<div class="setting-row" style="border:0"><div><b>Install App (PWA)</b><div style="color:#475569;font-size:14px">Phone par app ki tarah install karo</div></div>
-<button class="back" style="margin:0" onclick="installApp()">Install</button></div></div>`
+    </div>`).join('')+'</div>'
   window.scrollTo(0,0);syncNotifToggle();
 }
 function examPage(noPush){document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
