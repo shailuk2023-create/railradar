@@ -166,6 +166,14 @@ body:not(.light) .palette-sheet{background:#171c3a;color:#fff}
 body:not(.light) .quiz-bottom{background:rgba(23,28,58,.96)}
 .icon-btn{width:48px;height:48px;border-radius:14px;border:2px solid #c7d2fe;background:#eef2ff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 body.inner header{display:none}
+
+/* Mock test UI */
+.quiz-top{position:sticky;top:0;z-index:40;background:#1e3a8a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:0 0 14px 14px;margin:-18px -6px 14px}
+.quiz-top b{font-size:16px}
+.quiz-timer{background:#fff;color:#1e3a8a;font-weight:900;padding:4px 14px;border-radius:999px}
+.quiz-qno{font-weight:900;color:#1e3a8a;margin:4px 0 8px}
+body:not(.light) .quiz-qno{color:#93c5fd}
+.opt-btn{border-radius:14px}
 </style>
 </head>
 <body class="light">
@@ -272,7 +280,7 @@ function renderTest(){
   <button class="back" onclick="shiftPage(window._sh.date,window._sh.shift)">← Sawal List</button>
   <h2 class="page">${window._sh.date} — ${window._sh.shift}</h2>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
-  <div class="quiz-meta"><span>Sawal ${T.i+1} / ${total}</span><span>Jawab diye: ${answered}</span><span>Bache: ${total-answered}</span><span>Time: <span id="qtimer">00:00</span></span></div>
+  <div class="quiz-meta"><span class="quiz-qno">Question ${T.i+1} / ${total}</span><span>Answered: ${answered}</span><span>Remaining: ${total-answered}</span></div>
     <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
   <div class="question">${esc(q.question)}</div>
   ${q.options.map((o,oi)=>{
