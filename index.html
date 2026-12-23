@@ -289,8 +289,7 @@ function renderTest(){
   const q=T.qs[T.i], total=T.qs.length;
   const answered=Object.keys(T.ans).length;
   document.getElementById('app').innerHTML=`
-  <button class="back" onclick="shiftPage(window._sh.date,window._sh.shift)">← Sawal List</button>
-  <h2 class="page">${window._sh.date} — ${window._sh.shift}</h2>
+  <div class="quiz-top"><b>${window._sh.date} — ${window._sh.shift} Quiz</b><span class="quiz-timer" id="qtimer">00:00</span></div>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
   <div class="quiz-meta"><span class="quiz-qno">Question ${T.i+1} / ${total}</span><span>Answered: ${answered}</span><span>Remaining: ${total-answered}</span></div>
     <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
