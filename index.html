@@ -143,6 +143,7 @@ body:not(.light) .quiz-brand{color:#c4b5fd}
 body:not(.light) .palette button{background:#171c3a;color:#e5e7eb}
 .quiz-meta{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;color:#334155}
 body:not(.light) .quiz-meta{color:#c7d2fe}
+@media(max-width:640px){.shift-card button{flex:1}}
 </style>
 </head>
 <body class="light">
@@ -191,7 +192,7 @@ function examPage(){document.body.classList.remove('quiz');
     const live=s.live&&found;
     return `<div class="shift-card ${live?'clickable':''}" ${live?`onclick="shiftPage('${s.date}','${s.shift}')"`:''}>
       <div><h3>${s.date} — ${s.shift}</h3><p>${live?'GK / General Awareness • '+found.questions.length+' verified topics':'Exam ke baad sawal update honge'}</p>${live&&found.levels?'<div class="levels">'+found.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}</div>
-      ${live?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="back" style="margin:0" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}')">All Questions</button><button class="test-btn" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}');startTest()">Attempt Test</button></div>`:'<span class="badge soon">Coming Soon</span>'}</div>`;
+      ${live?`<div style="display:flex;gap:8px;flex-wrap:nowrap;flex-shrink:0"><button class="back" style="margin:0" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}')">All Questions</button><button class="test-btn" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}');startTest()">Attempt Test</button></div>`:'<span class="badge soon">Coming Soon</span>'}</div>`;
   }).join('');
   window.scrollTo(0,0);
 }
