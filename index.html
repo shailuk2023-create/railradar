@@ -183,6 +183,10 @@ body:not(.light) .quiz-qno{color:#93c5fd}
 .switch input:checked + .slider:before{transform:translateX(24px)}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e2e8f0}
 body.quiz #themeBtn,body.inner #themeBtn{display:none}
+
+body.quiz main{padding-bottom:96px}
+.quiz-bottom{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:820px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(15,23,42,.12)}
+.quiz-bottom .back,.quiz-bottom .test-btn{min-width:104px;text-align:center}
 </style>
 </head>
 <body class="light">
