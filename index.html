@@ -233,7 +233,7 @@ function submitTest(){
 
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   DATA=d;
-  document.getElementById('updated').textContent='● LIVE • Last update: '+d.updated;
+  document.getElementById('updated').textContent='● LIVE Update • '+d.updated;
   home();
 }).catch(()=>{document.getElementById('app').textContent='Data load nahi hua, thodi der me refresh karo.'});
 </script>
