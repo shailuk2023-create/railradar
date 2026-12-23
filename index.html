@@ -208,7 +208,7 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 }
 body:not(.inner):not(.quiz) .tabbar button:first-child{color:#1e3a8a;background:#eef2ff}
 body.inner .tabbar button:nth-child(2){color:#1e3a8a;background:#eef2ff}
-</style>
+mark{background:#fef08a;color:#713f12;padding:0 3px;border-radius:4px;font-weight:700}body.dark mark{background:#854d0e;color:#fef9c3}</style>
 </head>
 <body class="light">
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -259,6 +259,7 @@ const GR_SHIFTS=[
  {date:'30 December 2026',shift:'All Shifts',live:false},
  {date:'31 December 2026',shift:'All Shifts',live:false},
 ];
+function hl(t){t=esc(t);t=t.replace(/\*\*([^*]+)\*\*/g,'<mark>$1</mark>');t=t.replace(/(अनुच्छेद\s*\d+[A-Z]?|Article\s*\d+[A-Z]?|धारा\s*\d+|Section\s*\d+|\d{4}|\d+(?:\.\d+)?\s*(?:%|मीटर|m\b|km|दिन|सदस्य))/g,'<mark>$1</mark>');return t}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
 let NAV=[];
@@ -316,7 +317,7 @@ function renderQs(filter){
     <div class="question">${esc(q.question)}</div>
     ${q.options.map(o=>`<div class="opt">${esc(o)}</div>`).join('')}
     <div class="answer">उत्तर: ${esc(q.answer)}</div>
-    <div class="sol"><b>Solution:</b> ${esc(q.solution)}</div>
+    <div class="sol"><b>Solution:</b> ${hl(q.solution)}</div>
     <div class="exp-head">इसी Topic से Expected PYQ-जैसे Sawal:</div>
     ${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`).join('')||'<p>Koi sawal nahi mila.</p>';
 }
@@ -341,7 +342,7 @@ function renderTest(){var mb=document.getElementById('menuBtn');if(mb)mb.style.d
     const cls=picked?(oi===correct?'correct':(T.ans[T.i]===oi?'wrong':'')):'';
     return `<button class="opt-btn ${cls}" ${picked?'disabled':''} onclick="pick(${oi})">${esc(o)}${picked&&oi===correct?' ✔':(picked&&T.ans[T.i]===oi?' ✘':'')}</button>`;
   }).join('')}
-  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'Sahi Jawab!':'Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${esc(q.solution)}</div><div class="exp-head">One-Liners / Expected Sawal:</div>${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`:''}
+  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'Sahi Jawab!':'Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${hl(q.solution)}</div><div class="exp-head">One-Liners / Expected Sawal:</div>${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`:''}
   <div class="quiz-bottom">
     <button class="back" style="margin:0" ${T.i===0?'disabled style="opacity:.4;margin:0"':''} onclick="T.i--;renderTest()">← Pichla</button>
     <button class="icon-btn" title="Sawal List" onclick="document.getElementById('paletteModal').classList.add('open')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#3730a3" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
@@ -377,7 +378,7 @@ function submitTest(){clearInterval(window._qt);
     <div class="question">${esc(q.question)}</div>
     ${q.options.map((o,oi)=>`<div class="opt-btn ${oi===correct?'correct':(T.ans[i]===oi?'wrong':'')}" style="cursor:default">${esc(o)}${oi===correct?' ✔':(T.ans[i]===oi?' ✘':'')}</div>`).join('')}
     <div class="answer">उत्तर: ${esc(q.answer)}</div>
-    <div class="sol"><b>Solution:</b> ${esc(q.solution)}</div></div>`;
+    <div class="sol"><b>Solution:</b> ${hl(q.solution)}</div></div>`;
   }).join('');
   window.scrollTo(0,0);
 }
