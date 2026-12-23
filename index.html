@@ -319,7 +319,7 @@ function renderQs(filter){
     <div class="answer">उत्तर: ${esc(q.answer)}</div>
     <div class="sol"><b>Solution:</b> ${hl(q.solution)}</div>
     <div class="exp-head">इसी Topic से Expected PYQ-जैसे Sawal:</div>
-    ${q.expected.map(e=>`<div class="exp-item">• ${hl(e)}</div>`).join('')}</div>`).join('')||'<p>Koi sawal nahi mila.</p>';
+    ${q.expected.map(e=>`<div class="exp-item">• ${hl(e)}</div>`).join('')}</div>${found.analysis?`<div class="card" style="margin:14px 0"><b>Shift Analysis</b><div style="margin-top:6px">${hl(found.analysis)}</div></div>`:''}`).join('')||'<p>Koi sawal nahi mila.</p>';
 }
 
 let T=null;
