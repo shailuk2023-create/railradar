@@ -195,6 +195,17 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 .drawer-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:99}
 .drawer-overlay.open{display:block}
 .drawer img.logo{width:76px;height:76px;border-radius:50%;background:#fff}
+
+.tabbar{display:none}
+@media(max-width:760px){
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.97);border-top:1.5px solid #e2e8f0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+ body:not(.light) .tabbar{background:rgba(23,28,58,.97)}
+ body.quiz .tabbar{display:none}
+ main{padding-bottom:86px}
+ .tabbar button{flex:1;background:none;border:0;cursor:pointer;font-weight:800;font-size:12px;color:#475569;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px}
+ body:not(.light) .tabbar button{color:#c7d2fe}
+ .tabbar button:active{background:#eef2ff}
+}
 </style>
 </head>
 <body class="light">
@@ -220,6 +231,11 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 <span class="pill" id="updated">Live Analysis</span>
 </header>
 <main><div id="app">Load ho raha hai...</div></main>
+<nav class="tabbar">
+<button onclick="home()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+<button onclick="examPage()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>Shifts</button>
+<button onclick="openDrawer()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>Settings</button>
+</nav>
 <footer>RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
 <script>
 let DATA=null;
@@ -391,6 +407,27 @@ function openDrawer(){document.getElementById('drawer').classList.add('open');do
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open')}
 function setTheme(dark){document.body.classList.toggle('light',!dark);localStorage.setItem('rrTheme',dark?'dark':'light');const b=document.getElementById('themeBtn');if(b)b.textContent=dark?'Light Theme':'Dark Theme'}
 function syncDrawer(){const t=document.getElementById('themeToggle');if(t)t.checked=!document.body.classList.contains('light');const n=document.getElementById('notifToggle2');if(n)n.checked=localStorage.getItem('rrNotif')==='1'&&('Notification' in window)&&Notification.permission==='granted'}
+
+// TESTPRO style: app khulte hi notification permission
+window.addEventListener('load',()=>{setTimeout(async()=>{
+ if('Notification' in window && Notification.permission==='default' && !localStorage.getItem('rrNotifAsked')){
+  localStorage.setItem('rrNotifAsked','1');
+  const perm=await Notification.requestPermission();
+  if(perm==='granted'){localStorage.setItem('rrNotif','1');showRailNotif('RailRadar Notifications ON','Har nayi shift ke sawal update par notification milegi.');syncDrawer&&syncDrawer()}
+ }
+},1200)});
+async function showRailNotif(title,body){
+ try{const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,icon:'images/logo-192.png',badge:'images/logo-192.png'})}
+ catch(e){if(Notification.permission==='granted')new Notification(title,{body,icon:'images/logo-192.png'})}
+}
+// nayi shift/update detect par notification
+setInterval(()=>{fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+ if(DATA && d.updated!==DATA.updated){
+  const oldShifts=(DATA.shifts||[]).length, newShifts=(d.shifts||[]).length;
+  if(localStorage.getItem('rrNotif')==='1')showRailNotif(newShifts>oldShifts?'Nayi Shift Update':'RailRadar Update','Naye sawal update ho gaye hain: '+d.updated);
+  setTimeout(()=>location.reload(),800);
+ }
+}).catch(()=>{})},600000);
 </script>
 </body>
 </html>
