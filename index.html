@@ -8,7 +8,7 @@
 <style>
 :root{--indigo:#4f46e5;--violet:#7c3aed;--pink:#db2777;--ink:#0f172a;--muted:#64748b;--bg:#eef2ff;--card:#fff;--line:#e2e8f0;--green:#059669;--amber:#d97706}
 *{box-sizing:border-box}
-body{font-family:system-ui,'Noto Sans Devanagari',Segoe UI,sans-serif;margin:0;background:linear-gradient(180deg,#e0e7ff,#f8fafc 320px);color:var(--ink);font-size:18px;line-height:1.6;min-height:100vh}
+body{font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans Devanagari',sans-serif;margin:0;background:linear-gradient(180deg,#e0e7ff,#f8fafc 320px);color:var(--ink);font-size:16.5px;line-height:1.65;min-height:100vh}
 header{position:relative;overflow:hidden;background:linear-gradient(120deg,#312e81,#6d28d9 55%,#be185d);color:#fff;padding:44px 16px 38px;text-align:center}
 header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
 header:before{width:340px;height:340px;right:-110px;top:-150px}
@@ -51,7 +51,7 @@ h2.page{color:#312e81;margin:6px 0 14px;font-size:27px}
 #search:focus{border-color:var(--violet)}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .topic{display:inline-block;font-size:14px;font-weight:800;color:#3730a3;background:#e0e7ff;padding:4px 14px;border-radius:999px;margin-bottom:10px}
-.question{font-size:21px;font-weight:800;margin:4px 0 12px;line-height:1.45}
+.question{font-size:18.5px;font-weight:700;margin:4px 0 12px;line-height:1.45}
 .opt{margin:7px 0;padding:9px 14px;background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;font-size:17.5px}
 .answer{font-weight:800;color:#065f46;background:#ecfdf5;border-left:6px solid #10b981;padding:10px 14px;margin:14px 0;border-radius:0 12px 12px 0}
 .sol{background:#fffbeb;border-left:6px solid #f59e0b;padding:11px 14px;margin:8px 0;border-radius:0 12px 12px 0;font-size:17px}
@@ -208,7 +208,7 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 }
 body:not(.inner):not(.quiz) .tabbar button:first-child{color:#1e3a8a;background:#eef2ff}
 body.inner .tabbar button:nth-child(2){color:#1e3a8a;background:#eef2ff}
-mark{background:#fef08a;color:#713f12;padding:0 3px;border-radius:4px;font-weight:700}body.dark mark{background:#854d0e;color:#fef9c3}#drawer{pointer-events:none}#drawer.open{pointer-events:auto}#drawerOverlay{pointer-events:none}#drawerOverlay.open{pointer-events:auto}.tabbar{pointer-events:auto}</style>
+mark{background:linear-gradient(180deg,transparent 55%,#fde68a 55%);color:inherit;padding:0 2px;border-radius:3px;font-weight:700}body.dark mark{background:linear-gradient(180deg,transparent 55%,rgba(245,158,11,.55) 55%);color:#fff}#drawer{pointer-events:none}#drawer.open{pointer-events:auto}#drawerOverlay{pointer-events:none}#drawerOverlay.open{pointer-events:auto}.tabbar{pointer-events:auto}</style>
 </head>
 <body class="light">
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -259,7 +259,7 @@ const GR_SHIFTS=[
  {date:'30 December 2026',shift:'All Shifts',live:false},
  {date:'31 December 2026',shift:'All Shifts',live:false},
 ];
-function hl(t){t=esc(t);t=t.replace(/\*\*([^*]+)\*\*/g,'<mark>$1</mark>');t=t.replace(/'([^']{2,40})'/g,"'<mark>$1</mark>'");t=t.replace(/(अनुच्छेद\s*\d+[A-Z]?|Article\s*\d+[A-Z]?|धारा\s*\d+|Section\s*\d+|\d{4}|\d+(?:\.\d+)?\s*(?:%|मीटर|km|दिन|सदस्य|वाँ|वीं)?)/g,'<mark>$1</mark>');t=t.replace(/\b([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)+)\b/g,'<mark>$1</mark>');return t}
+function hl(t){t=esc(t);t=t.replace(/\*\*([^*]+)\*\*/g,'<mark>$1</mark>');t=t.replace(/'([^']{2,40})'/g,"'<mark>$1</mark>'");t=t.replace(/(अनुच्छेद\s*\d+[A-Z]?|Article\s*\d+[A-Z]?|धारा\s*\d+|Section\s*\d+|\d{4})/g,'<mark>$1</mark>');return t}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
 let NAV=[];
