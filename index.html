@@ -208,7 +208,7 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 }
 body:not(.inner):not(.quiz) .tabbar button:first-child{color:#1e3a8a;background:#eef2ff}
 body.inner .tabbar button:nth-child(2){color:#1e3a8a;background:#eef2ff}
-mark{background:#fef08a;color:#713f12;padding:0 3px;border-radius:4px;font-weight:700}body.dark mark{background:#854d0e;color:#fef9c3}</style>
+mark{background:#fef08a;color:#713f12;padding:0 3px;border-radius:4px;font-weight:700}body.dark mark{background:#854d0e;color:#fef9c3}#drawer{pointer-events:none}#drawer.open{pointer-events:auto}#drawerOverlay{pointer-events:none}#drawerOverlay.open{pointer-events:auto}.tabbar{pointer-events:auto}</style>
 </head>
 <body class="light">
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -306,7 +306,7 @@ function shiftPage(date,shift,noPush){localStorage.setItem('rrView',JSON.stringi
   <div style="display:none">
   </div>
   
-  ${found.analysis?`<div class="card" style="margin:14px 0"><b>Shift Analysis</b><div style="margin-top:6px">${hl(found.analysis)}</div></div>`:''}<div id="qs"></div>`;
+  ${sh.analysis?`<div class="card" style="margin:14px 0"><b>Shift Analysis</b><div style="margin-top:6px">${hl(sh.analysis)}</div></div>`:''}<div id="qs"></div>`;
   renderQs(''); window.scrollTo(0,0);
 }
 function renderQs(filter){
