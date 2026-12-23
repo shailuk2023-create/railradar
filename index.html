@@ -206,6 +206,8 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
  body:not(.light) .tabbar button{color:#c7d2fe}
  .tabbar button:active{background:#eef2ff}
 }
+body:not(.inner):not(.quiz) .tabbar button:first-child{color:#1e3a8a;background:#eef2ff}
+body.inner .tabbar button:nth-child(2){color:#1e3a8a;background:#eef2ff}
 </style>
 </head>
 <body class="light">
@@ -388,7 +390,7 @@ fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   DATA=d;
   document.getElementById('updated').textContent='● LIVE Update • '+d.updated;
   home();
-}).catch(()=>{document.getElementById('app').textContent='Data load nahi hua, thodi der me refresh karo.'});
+}).catch(()=>{document.getElementById('app').innerHTML='<div class="card"><b>Data load nahi hua.</b><br><br><button class="back" onclick="location.reload()">Dobara Try Karo</button></div>'});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>r.update(),3600000)}).catch(()=>{});setInterval(()=>{fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(d.updated!==DATA.updated)location.reload()}).catch(()=>{})},3600000);
 let _install=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_install=e});
@@ -428,6 +430,9 @@ setInterval(()=>{fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   setTimeout(()=>location.reload(),800);
  }
 }).catch(()=>{})},600000);
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+window.addEventListener('popstate',()=>closeDrawer());
 </script>
 </body>
 </html>
