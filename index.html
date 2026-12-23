@@ -305,7 +305,7 @@ function shiftPage(date,shift,noPush){localStorage.setItem('rrView',JSON.stringi
   ${sh.levels?'<div class="levels" style="margin:12px 0 2px">'+sh.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
   <div style="display:none">
   </div>
-  <input id="search" type="search" placeholder="Topic ya sawal search karo..." oninput="renderQs(this.value)">
+  
   <div id="qs"></div>`;
   renderQs(''); window.scrollTo(0,0);
 }
