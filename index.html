@@ -57,6 +57,16 @@ h2.page{color:#312e81;margin:6px 0 14px;font-size:27px}
 .sol{background:#fffbeb;border-left:6px solid #f59e0b;padding:11px 14px;margin:8px 0;border-radius:0 12px 12px 0;font-size:17px}
 .exp-head{font-weight:800;color:#1e40af;margin:16px 0 8px}
 .exp-item{margin:6px 0 6px 4px;padding:8px 12px;background:#eff6ff;border-radius:10px;font-size:16.5px}
+.test-btn{background:linear-gradient(120deg,#059669,#10b981);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(5,150,105,.3)}
+.opt-btn{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;background:#f8fafc;border:2px solid var(--line);border-radius:12px;font-size:17.5px;cursor:pointer;font-family:inherit}
+.opt-btn:hover{border-color:var(--violet)}
+.opt-btn.selected{border-color:var(--indigo);background:#e0e7ff;font-weight:700}
+.opt-btn.correct{border-color:#10b981;background:#dcfce7;font-weight:700}
+.opt-btn.wrong{border-color:#ef4444;background:#fee2e2;font-weight:700}
+.test-nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--indigo),var(--pink));transition:.25s}
+.score{font-size:44px;font-weight:900;color:#3730a3;text-align:center}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px 34px}
 </style>
 </head>
@@ -121,6 +131,7 @@ function shiftPage(date,shift){
   ${sh.levels?'<div class="levels" style="margin:12px 0 2px">'+sh.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
   <div style="display:none">
   </div>
+  <div style="margin:14px 0 2px"><button class="test-btn" onclick="startTest()">▶ Attempt Test — ${sh.questions.length} Sawal</button></div>
   <input id="search" type="search" placeholder="🔍 Topic ya sawal search karo..." oninput="renderQs(this.value)">
   <div id="qs"></div>`;
   renderQs(''); window.scrollTo(0,0);
@@ -137,6 +148,57 @@ function renderQs(filter){
     <div class="exp-head">🎯 इसी Topic से Expected PYQ-जैसे Sawal:</div>
     ${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`).join('')||'<p>Koi sawal nahi mila.</p>';
 }
+
+let T=null;
+function startTest(){
+  T={qs:window._sh.questions,i:0,ans:{},done:false};
+  renderTest(); window.scrollTo(0,0);
+}
+function renderTest(){
+  const q=T.qs[T.i], total=T.qs.length;
+  const answered=Object.keys(T.ans).length;
+  document.getElementById('app').innerHTML=`
+  <button class="back" onclick="shiftPage(window._sh.date,window._sh.shift)">← Sawal List</button>
+  <h2 class="page">▶ Attempt Test — ${window._sh.date} ${window._sh.shift}</h2>
+  <div class="progress"><div style="width:${answered/total*100}%"></div></div>
+  <p style="color:var(--muted);font-weight:700;margin:4px 0">Sawal ${T.i+1} / ${total} • Jawab diye: ${answered}</p>
+  <div class="card"><span class="topic">${esc(q.topic)}</span>
+  <div class="question">${esc(q.question)}</div>
+  ${q.options.map((o,oi)=>`<button class="opt-btn ${T.ans[T.i]===oi?'selected':''}" onclick="pick(${oi})">${esc(o)}</button>`).join('')}
+  <div class="test-nav">
+    <button class="back" ${T.i===0?'disabled style="opacity:.4"':''} onclick="T.i--;renderTest()">← Pichla</button>
+    ${T.i<total-1?`<button class="back" onclick="T.i++;renderTest()">Agla →</button>`:''}
+    <button class="test-btn" onclick="submitTest()">✔ Submit Test</button>
+  </div></div>`;
+}
+function pick(oi){T.ans[T.i]=oi;renderTest()}
+function submitTest(){
+  let score=0;
+  T.qs.forEach((q,i)=>{
+    const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
+    if(T.ans[i]===correct) score++;
+  });
+  const total=T.qs.length, attempted=Object.keys(T.ans).length;
+  document.getElementById('app').innerHTML=`
+  <button class="back" onclick="shiftPage(window._sh.date,window._sh.shift)">← Sawal List</button>
+  <div class="card" style="text-align:center">
+    <h2 class="page">🏆 Test Result</h2>
+    <div class="score">${score} / ${total}</div>
+    <p style="color:var(--muted);font-weight:700">Attempt kiye: ${attempted} • Sahi: ${score} • Galat: ${attempted-score} • Chhode: ${total-attempted}</p>
+    <button class="test-btn" onclick="startTest()">↻ Dobara Test Do</button>
+  </div>
+  <h2 class="page">📋 Answer Review</h2>`+
+  T.qs.map((q,i)=>{
+    const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
+    return `<div class="card"><span class="topic">प्रश्न ${i+1} • ${esc(q.topic)}</span>
+    <div class="question">${esc(q.question)}</div>
+    ${q.options.map((o,oi)=>`<div class="opt-btn ${oi===correct?'correct':(T.ans[i]===oi?'wrong':'')}" style="cursor:default">${esc(o)}${oi===correct?' ✔':(T.ans[i]===oi?' ✘':'')}</div>`).join('')}
+    <div class="answer">उत्तर: ${esc(q.answer)}</div>
+    <div class="sol"><b>Solution:</b> ${esc(q.solution)}</div></div>`;
+  }).join('');
+  window.scrollTo(0,0);
+}
+
 fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   DATA=d;
   document.getElementById('updated').textContent='● LIVE • Last update: '+d.updated;
