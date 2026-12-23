@@ -129,22 +129,36 @@ body.light footer{color:#334155}
 body.light .exp-head{color:#1e40af}
 body.light .sol{color:#78350f}
 body.light .exp-item{color:#172554}
+
+body.quiz header,body.quiz footer{display:none}
+body.quiz main{max-width:820px;padding-top:18px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.quiz-brand{font-weight:900;font-size:20px;color:#3730a3}
+body:not(.light) .quiz-brand{color:#c4b5fd}
+
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.palette button{width:40px;height:40px;border-radius:10px;border:2px solid #c7d2fe;background:#fff;font-weight:800;cursor:pointer;color:#1e1b4b}
+.palette button.answered{background:#dcfce7;border-color:#10b981;color:#065f46}
+.palette button.current{outline:3px solid #4f46e5}
+body:not(.light) .palette button{background:#171c3a;color:#e5e7eb}
+.quiz-meta{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;color:#334155}
+body:not(.light) .quiz-meta{color:#c7d2fe}
 </style>
 </head>
 <body class="light">
-<button id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+<button id="themeBtn" onclick="toggleTheme()">Dark Theme</button>
 <header>
-<div class="logo">📡</div>
+<div class="logo"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="12" r="2"/><path d="M12 12 19 5"/><path d="M8.5 15.5a5 5 0 1 1 7-7"/><path d="M5.6 18.4a9 9 0 1 1 12.8-12.8"/></svg></div>
 <h1>RailRadar</h1>
 <p>RRB NTPC har shift ke actual GK sawal — neeche Answer-Solution aur topic se Expected PYQ sawal</p>
 <span class="pill" id="updated">Live Analysis</span>
 </header>
 <main><div id="app">Load ho raha hai...</div></main>
-<footer>📡 RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
+<footer>RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
 <script>
 let DATA=null;
-function toggleTheme(){const b=document.body;b.classList.toggle('light');document.getElementById('themeBtn').textContent=b.classList.contains('light')?'🌙 Dark':'☀️ Light';try{localStorage.setItem('rrTheme',b.classList.contains('light')?'light':'dark')}catch(e){}}
-try{if(localStorage.getItem('rrTheme')==='dark'){document.body.classList.remove('light');document.getElementById('themeBtn').textContent='☀️ Light'}}catch(e){}
+function toggleTheme(){const b=document.body;b.classList.toggle('light');document.getElementById('themeBtn').textContent=b.classList.contains('light')?'Dark Theme':'Light Theme';try{localStorage.setItem('rrTheme',b.classList.contains('light')?'light':'dark')}catch(e){}}
+try{if(localStorage.getItem('rrTheme')==='dark'){document.body.classList.remove('light');document.getElementById('themeBtn').textContent='Light Theme'}}catch(e){}
 const EXAMS=[
  {img:'images/ntpc-gr.webp',name:'NTPC Graduate',sub:'CEN 06/2026 • CBT-1',live:true},
  {img:'images/ntpc-ug.webp',name:'NTPC Undergraduate',sub:'CEN 07/2026 • CBT-1',live:false},
@@ -162,7 +176,7 @@ const GR_SHIFTS=[
  {date:'31 December 2026',shift:'All Shifts',live:false},
 ];
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function home(){
+function home(){document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML='<div class="exam-grid">'+EXAMS.map(e=>`
     <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
       <img src="${e.img}" alt="${e.name}"><h2>${e.name}</h2><p>${e.sub}</p>
@@ -170,18 +184,18 @@ function home(){
     </div>`).join('')+'</div>';
   window.scrollTo(0,0);
 }
-function examPage(){
+function examPage(){document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<button class="back" onclick="home()">← Wapas</button>
-  <h2 class="page">🎓 NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
+  <h2 class="page">NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
     const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
     const live=s.live&&found;
     return `<div class="shift-card ${live?'clickable':''}" ${live?`onclick="shiftPage('${s.date}','${s.shift}')"`:''}>
       <div><h3>${s.date} — ${s.shift}</h3><p>${live?'GK / General Awareness • '+found.questions.length+' verified topics':'Exam ke baad sawal update honge'}</p>${live&&found.levels?'<div class="levels">'+found.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}</div>
-      ${live?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="back" style="margin:0" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}')">All Questions</button><button class="test-btn" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}');startTest()">▶ Attempt Test</button></div>`:'<span class="badge soon">Coming Soon</span>'}</div>`;
+      ${live?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="back" style="margin:0" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}')">All Questions</button><button class="test-btn" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}');startTest()">Attempt Test</button></div>`:'<span class="badge soon">Coming Soon</span>'}</div>`;
   }).join('');
   window.scrollTo(0,0);
 }
-function shiftPage(date,shift){
+function shiftPage(date,shift){document.body.classList.remove('quiz');
   const sh=DATA.shifts.find(x=>x.date===date&&x.shift===shift);
   window._sh=sh;
   const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
@@ -195,7 +209,7 @@ function shiftPage(date,shift){
   ${sh.levels?'<div class="levels" style="margin:12px 0 2px">'+sh.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
   <div style="display:none">
   </div>
-  <input id="search" type="search" placeholder="🔍 Topic ya sawal search karo..." oninput="renderQs(this.value)">
+  <input id="search" type="search" placeholder="Topic ya sawal search karo..." oninput="renderQs(this.value)">
   <div id="qs"></div>`;
   renderQs(''); window.scrollTo(0,0);
 }
@@ -208,13 +222,13 @@ function renderQs(filter){
     ${q.options.map(o=>`<div class="opt">${esc(o)}</div>`).join('')}
     <div class="answer">उत्तर: ${esc(q.answer)}</div>
     <div class="sol"><b>Solution:</b> ${esc(q.solution)}</div>
-    <div class="exp-head">🎯 इसी Topic से Expected PYQ-जैसे Sawal:</div>
+    <div class="exp-head">इसी Topic से Expected PYQ-जैसे Sawal:</div>
     ${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`).join('')||'<p>Koi sawal nahi mila.</p>';
 }
 
 let T=null;
-function startTest(){
-  T={qs:window._sh.questions,i:0,ans:{},done:false};
+function startTest(){document.body.classList.add('quiz');
+  T={qs:window._sh.questions,i:0,ans:{},done:false,start:Date.now()};clearInterval(window._qt);window._qt=setInterval(()=>{const e=document.getElementById('qtimer');if(e){const s=Math.floor((Date.now()-T.start)/1000);e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}},1000);
   renderTest(); window.scrollTo(0,0);
 }
 function renderTest(){
@@ -222,9 +236,10 @@ function renderTest(){
   const answered=Object.keys(T.ans).length;
   document.getElementById('app').innerHTML=`
   <button class="back" onclick="shiftPage(window._sh.date,window._sh.shift)">← Sawal List</button>
-  <h2 class="page">▶ Attempt Test — ${window._sh.date} ${window._sh.shift}</h2>
+  <h2 class="page">${window._sh.date} — ${window._sh.shift}</h2>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
-  <p style="color:var(--muted);font-weight:700;margin:4px 0">Sawal ${T.i+1} / ${total} • Jawab diye: ${answered}</p>
+  <div class="quiz-meta"><span>Sawal ${T.i+1} / ${total}</span><span>Jawab diye: ${answered}</span><span>Bache: ${total-answered}</span><span>Time: <span id="qtimer">00:00</span></span></div>
+  <div class="palette">${T.qs.map((_,pi)=>`<button class="${T.ans[pi]!==undefined?'answered':''} ${pi===T.i?'current':''}" onclick="T.i=${pi};renderTest()">${pi+1}</button>`).join('')}</div>
   <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
   <div class="question">${esc(q.question)}</div>
   ${q.options.map((o,oi)=>{
@@ -233,7 +248,7 @@ function renderTest(){
     const cls=picked?(oi===correct?'correct':(T.ans[T.i]===oi?'wrong':'')):'';
     return `<button class="opt-btn ${cls}" ${picked?'disabled':''} onclick="pick(${oi})">${esc(o)}${picked&&oi===correct?' ✔':(picked&&T.ans[T.i]===oi?' ✘':'')}</button>`;
   }).join('')}
-  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'✅ Sahi Jawab!':'❌ Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${esc(q.solution)}</div></div>`:''}
+  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'Sahi Jawab!':'Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${esc(q.solution)}</div></div>`:''}
   <div class="test-nav">
     <button class="back" ${T.i===0?'disabled style="opacity:.4"':''} onclick="T.i--;renderTest()">← Pichla</button>
     ${T.i<total-1?`<button class="back" onclick="T.i++;renderTest()">Agla →</button>`:''}
@@ -241,7 +256,7 @@ function renderTest(){
   </div></div>`;
 }
 function pick(oi){T.ans[T.i]=oi;renderTest()}
-function submitTest(){
+function submitTest(){clearInterval(window._qt);
   let score=0;
   T.qs.forEach((q,i)=>{
     const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
@@ -251,12 +266,12 @@ function submitTest(){
   document.getElementById('app').innerHTML=`
   <button class="back" onclick="shiftPage(window._sh.date,window._sh.shift)">← Sawal List</button>
   <div class="card" style="text-align:center">
-    <h2 class="page">🏆 Test Result</h2>
+    <h2 class="page">Test Result</h2>
     <div class="score">${score} / ${total}</div>
     <p style="color:var(--muted);font-weight:700">Attempt kiye: ${attempted} • Sahi: ${score} • Galat: ${attempted-score} • Chhode: ${total-attempted}</p>
     <button class="test-btn" onclick="startTest()">↻ Dobara Test Do</button>
   </div>
-  <h2 class="page">📋 Answer Review</h2>`+
+  <h2 class="page">Answer Review</h2>`+
   T.qs.map((q,i)=>{
     const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
     return `<div class="card"><span class="topic">प्रश्न ${i+1} • ${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
