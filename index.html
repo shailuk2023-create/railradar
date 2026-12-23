@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailRadar — NTPC Shift Analysis</title>
+<meta name="description" content="RailRadar: RRB NTPC har shift ke actual GK sawal, answer, solution aur expected PYQ sawal.">
+<style>
+:root{--indigo:#4f46e5;--violet:#7c3aed;--pink:#db2777;--ink:#0f172a;--muted:#64748b;--bg:#eef2ff;--card:#fff;--line:#e2e8f0;--green:#059669;--amber:#d97706}
+*{box-sizing:border-box}
+body{font-family:system-ui,'Noto Sans Devanagari',Segoe UI,sans-serif;margin:0;background:linear-gradient(180deg,#e0e7ff,#f8fafc 320px);color:var(--ink);font-size:18px;line-height:1.6;min-height:100vh}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#312e81,#6d28d9 55%,#be185d);color:#fff;padding:44px 16px 38px;text-align:center}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+header:before{width:340px;height:340px;right:-110px;top:-150px}
+header:after{width:220px;height:220px;left:-80px;bottom:-130px}
+.logo{font-size:52px;line-height:1;position:relative;z-index:1}
+header h1{margin:6px 0 4px;font-size:42px;letter-spacing:.5px;position:relative;z-index:1}
+header p{margin:4px auto;max-width:640px;opacity:.94;font-size:16.5px;position:relative;z-index:1}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:4px 16px;border-radius:999px;font-size:14px;font-weight:700;margin-top:12px;position:relative;z-index:1}
+main{max-width:900px;margin:0 auto;padding:20px 16px 10px}
+.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0}
+@media(max-width:560px){.exam-grid{grid-template-columns:1fr}header h1{font-size:34px}}
+.exam-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 10px 30px rgba(79,70,229,.10);transition:.18s}
+.exam-card.live-card{cursor:pointer;border-color:#c7d2fe}
+.exam-card.live-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(79,70,229,.20);border-color:var(--violet)}
+.exam-card .icon{font-size:46px}
+.exam-card h2{margin:10px 0 3px;color:#3730a3;font-size:24px}
+.exam-card p{margin:0;color:var(--muted);font-size:15px}
+.badge{display:inline-block;margin-top:14px;padding:5px 16px;border-radius:999px;font-size:14px;font-weight:800}
+.badge.live{background:#dcfce7;color:#166534}
+.badge.soon{background:#fef3c7;color:#92400e}
+.exam-card.disabled{opacity:.72}
+.back{background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:4px 0 14px;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+h2.page{color:#312e81;margin:6px 0 14px;font-size:27px}
+.shift-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.shift-card.clickable{cursor:pointer;border-color:#c7d2fe;transition:.15s}
+.shift-card.clickable:hover{border-color:var(--violet);transform:translateY(-2px)}
+.shift-card h3{margin:0;font-size:20px}
+.shift-card p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.shift-card .badge{margin-top:0;white-space:nowrap}
+.levels{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.lvl{font-size:13.5px;font-weight:700;padding:3px 12px;border-radius:999px}
+.lvl.easy{background:#dcfce7;color:#166534}
+.lvl.moderate{background:#fef3c7;color:#92400e}
+.lvl.hard{background:#fee2e2;color:#991b1b}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+.stat{background:var(--card);border:1.5px solid #c7d2fe;border-radius:14px;padding:10px 18px;text-align:center;flex:1;min-width:120px}
+.stat b{display:block;font-size:24px;color:#3730a3}
+.stat span{font-size:13.5px;color:var(--muted);font-weight:700}
+#search{width:100%;padding:14px 18px;font-size:17px;border:2px solid #c7d2fe;border-radius:14px;margin:14px 0 4px;outline:none;background:#fff}
+#search:focus{border-color:var(--violet)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.topic{display:inline-block;font-size:14px;font-weight:800;color:#3730a3;background:#e0e7ff;padding:4px 14px;border-radius:999px;margin-bottom:10px}
+.question{font-size:21px;font-weight:800;margin:4px 0 12px;line-height:1.45}
+.opt{margin:7px 0;padding:9px 14px;background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;font-size:17.5px}
+.answer{font-weight:800;color:#065f46;background:#ecfdf5;border-left:6px solid #10b981;padding:10px 14px;margin:14px 0;border-radius:0 12px 12px 0}
+.sol{background:#fffbeb;border-left:6px solid #f59e0b;padding:11px 14px;margin:8px 0;border-radius:0 12px 12px 0;font-size:17px}
+.exp-head{font-weight:800;color:#1e40af;margin:16px 0 8px}
+.exp-item{margin:6px 0 6px 4px;padding:8px 12px;background:#eff6ff;border-radius:10px;font-size:16.5px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px 34px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">📡</div>
+<h1>RailRadar</h1>
+<p>RRB NTPC har shift ke actual GK sawal — neeche Answer-Solution aur topic se Expected PYQ sawal</p>
+<span class="pill" id="updated">Live Analysis</span>
+</header>
+<main><div id="app">Load ho raha hai...</div></main>
+<footer>📡 RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
+<script>
+let DATA=null;
+const EXAMS=[
+ {icon:'🎓',name:'NTPC Graduate',sub:'CEN 06/2026 • CBT-1',live:true},
+ {icon:'📚',name:'NTPC Undergraduate',sub:'CEN 07/2026 • CBT-1',live:false},
+ {icon:'🛤️',name:'Group D',sub:'Level-1',live:false},
+ {icon:'🚆',name:'ALP',sub:'Assistant Loco Pilot',live:false},
+];
+const GR_SHIFTS=[
+ {date:'23 December 2026',shift:'Shift 1',live:true},
+ {date:'23 December 2026',shift:'Shift 2',live:false},
+ {date:'23 December 2026',shift:'Shift 3',live:false},
+ {date:'24 December 2026',shift:'All Shifts',live:false},
+ {date:'28 December 2026',shift:'All Shifts',live:false},
+ {date:'29 December 2026',shift:'All Shifts',live:false},
+ {date:'30 December 2026',shift:'All Shifts',live:false},
+ {date:'31 December 2026',shift:'All Shifts',live:false},
+];
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function home(){
+  document.getElementById('app').innerHTML='<div class="exam-grid">'+EXAMS.map(e=>`
+    <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
+      <div class="icon">${e.icon}</div><h2>${e.name}</h2><p>${e.sub}</p>
+      <span class="badge ${e.live?'live':'soon'}">${e.live?'● LIVE — Sawal Update Ho Rahe Hain':'Coming Soon'}</span>
+    </div>`).join('')+'</div>';
+  window.scrollTo(0,0);
+}
+function examPage(){
+  document.getElementById('app').innerHTML=`<button class="back" onclick="home()">← Wapas</button>
+  <h2 class="page">🎓 NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
+    const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
+    const live=s.live&&found;
+    return `<div class="shift-card ${live?'clickable':''}" ${live?`onclick="shiftPage('${s.date}','${s.shift}')"`:''}>
+      <div><h3>${s.date} — ${s.shift}</h3><p>${live?'GK / General Awareness • '+found.questions.length+' verified topics':'Exam ke baad sawal update honge'}</p>${live&&found.levels?'<div class="levels">'+found.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}</div>
+      <span class="badge ${live?'live':'soon'}">${live?'Sawal Dekho →':'Coming Soon'}</span></div>`;
+  }).join('');
+  window.scrollTo(0,0);
+}
+function shiftPage(date,shift){
+  const sh=DATA.shifts.find(x=>x.date===date&&x.shift===shift);
+  window._sh=sh;
+  const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
+  document.getElementById('app').innerHTML=`<button class="back" onclick="examPage()">← Shifts</button>
+  <h2 class="page">${date} — ${shift}</h2>
+  <div class="stats">
+    <div class="stat"><b>${sh.questions.length}</b><span>Actual GK Topics</span></div>
+    <div class="stat"><b>${exp}</b><span>Expected PYQ Sawal</span></div>
+    <div class="stat"><b>GK</b><span>Main Focus</span></div>
+  </div>
+  ${sh.levels?'<div class="levels" style="margin:12px 0 2px">'+sh.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
+  <div style="display:none">
+  </div>
+  <input id="search" type="search" placeholder="🔍 Topic ya sawal search karo..." oninput="renderQs(this.value)">
+  <div id="qs"></div>`;
+  renderQs(''); window.scrollTo(0,0);
+}
+function renderQs(filter){
+  const sh=window._sh,f=(filter||'').toLowerCase();
+  const qs=sh.questions.filter(q=>!f||JSON.stringify(q).toLowerCase().includes(f));
+  document.getElementById('qs').innerHTML=qs.map(q=>`
+    <div class="card"><span class="topic">प्रश्न ${sh.questions.indexOf(q)+1} • ${esc(q.topic)}</span>
+    <div class="question">${esc(q.question)}</div>
+    ${q.options.map(o=>`<div class="opt">${esc(o)}</div>`).join('')}
+    <div class="answer">उत्तर: ${esc(q.answer)}</div>
+    <div class="sol"><b>Solution:</b> ${esc(q.solution)}</div>
+    <div class="exp-head">🎯 इसी Topic से Expected PYQ-जैसे Sawal:</div>
+    ${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`).join('')||'<p>Koi sawal nahi mila.</p>';
+}
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  DATA=d;
+  document.getElementById('updated').textContent='● LIVE • Last update: '+d.updated;
+  home();
+}).catch(()=>{document.getElementById('app').textContent='Data load nahi hua, thodi der me refresh karo.'});
+</script>
+</body>
+</html>
