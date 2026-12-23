@@ -113,7 +113,7 @@ function examPage(){
     const live=s.live&&found;
     return `<div class="shift-card ${live?'clickable':''}" ${live?`onclick="shiftPage('${s.date}','${s.shift}')"`:''}>
       <div><h3>${s.date} — ${s.shift}</h3><p>${live?'GK / General Awareness • '+found.questions.length+' verified topics':'Exam ke baad sawal update honge'}</p>${live&&found.levels?'<div class="levels">'+found.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}</div>
-      <span class="badge ${live?'live':'soon'}">${live?'Sawal Dekho →':'Coming Soon'}</span></div>`;
+      ${live?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="back" style="margin:0" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}')">All Questions</button><button class="test-btn" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}');startTest()">▶ Attempt Test</button></div>`:'<span class="badge soon">Coming Soon</span>'}</div>`;
   }).join('');
   window.scrollTo(0,0);
 }
@@ -131,7 +131,6 @@ function shiftPage(date,shift){
   ${sh.levels?'<div class="levels" style="margin:12px 0 2px">'+sh.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
   <div style="display:none">
   </div>
-  <div style="margin:14px 0 2px"><button class="test-btn" onclick="startTest()">▶ Attempt Test — ${sh.questions.length} Sawal</button></div>
   <input id="search" type="search" placeholder="🔍 Topic ya sawal search karo..." oninput="renderQs(this.value)">
   <div id="qs"></div>`;
   renderQs(''); window.scrollTo(0,0);
