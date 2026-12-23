@@ -208,7 +208,16 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 }
 body:not(.inner):not(.quiz) .tabbar button:first-child{color:#1e3a8a;background:#eef2ff}
 body.inner .tabbar button:nth-child(2){color:#1e3a8a;background:#eef2ff}
-mark{background:linear-gradient(180deg,transparent 55%,#fde68a 55%);color:inherit;padding:0 2px;border-radius:3px;font-weight:700}body.dark mark{background:linear-gradient(180deg,transparent 55%,rgba(245,158,11,.55) 55%);color:#fff}#drawer{pointer-events:none}#drawer.open{pointer-events:auto}#drawerOverlay{pointer-events:none}#drawerOverlay.open{pointer-events:auto}.tabbar{pointer-events:auto}</style>
+mark{background:linear-gradient(180deg,transparent 55%,#fde68a 55%);color:inherit;padding:0 2px;border-radius:3px;font-weight:700}body.dark mark{background:linear-gradient(180deg,transparent 55%,rgba(245,158,11,.55) 55%);color:#fff}#drawer{pointer-events:none}#drawer.open{pointer-events:auto}#drawerOverlay{pointer-events:none}#drawerOverlay.open{pointer-events:auto}.tabbar{pointer-events:auto}.quiz-top{background:linear-gradient(135deg,#1e40af,#2563eb,#3b82f6);color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 20px rgba(37,99,235,.35);font-size:16px}
+.quiz-timer{background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-weight:800}
+.progress{height:8px;background:#dbeafe;border-radius:99px;margin:12px 0;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#2563eb,#22c55e);border-radius:99px;transition:width .3s}
+.quiz-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:#1e40af}.quiz-meta span{background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px}
+.opt-btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;font-family:inherit;cursor:pointer;transition:.15s}
+.opt-btn:hover{border-color:#3b82f6;background:#eff6ff}.opt-btn.correct{background:#dcfce7;border-color:#22c55e;color:#14532d;font-weight:700}.opt-btn.wrong{background:#fee2e2;border-color:#ef4444;color:#7f1d1d;font-weight:700}
+.quiz-feedback{margin-top:12px}.answer{background:#dcfce7;border-left:6px solid #22c55e;padding:11px 14px;border-radius:0 12px 12px 0;font-weight:800;color:#14532d}
+.quiz-bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1.5px solid #e2e8f0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;z-index:60}
+.test-btn{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-family:inherit;cursor:pointer}
+body.quiz main{padding-bottom:90px}</style>
 </head>
 <body class="light">
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
