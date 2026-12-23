@@ -223,7 +223,7 @@ mark{background:#fef08a;color:#713f12;padding:0 3px;border-radius:4px;font-weigh
 <label class="switch"><input type="checkbox" id="notifToggle2" onchange="toggleNotif(this)"><span class="slider"></span></label></div>
 <div class="setting-row" style="border:0"><div><b>Install App</b><div style="color:#64748b;font-size:13px">PWA home screen par</div></div>
 <button class="back" style="margin:0" onclick="installApp()">Install</button></div>
-<button class="back" style="width:100%;margin-top:14px" onclick="closeDrawer();home()">Home</button>
+<button class="back" style="width:100%;margin-top:14px" onclick="refreshApp()">Refresh</button><button style="width:100%;margin-top:10px" onclick="closeDrawer();home()">Home</button>
 </aside>
 <button id="themeBtn" style="display:none" onclick="toggleTheme()">Dark Theme</button>
 <header>
@@ -272,7 +272,7 @@ window.addEventListener('popstate',function(){
   else if(v==='quiz'&&window._sh)shiftPage(window._sh.date,window._sh.shift,true);
   else if(v.startsWith('shift:')){const parts=v.split(':');shiftPage(parts[1],parts[2],true)}
 });
-function home(noPush){var mb=document.getElementById('menuBtn');if(mb)mb.style.display='flex';document.body.classList.remove('inner');if(!noPush)navPush('home');document.body.classList.remove('quiz');
+function home(noPush){localStorage.setItem('rrView',JSON.stringify({p:'home'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='flex';document.body.classList.remove('inner');if(!noPush)navPush('home');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<h2 class="page">Exam Chuno</h2><div class="exam-grid">`+EXAMS.map(e=>`
     <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
       <img src="${e.img}" alt="${e.name}"><h2>${e.name}</h2><p>${e.sub}</p>
@@ -280,7 +280,7 @@ function home(noPush){var mb=document.getElementById('menuBtn');if(mb)mb.style.d
     </div>`).join('')+'</div>'
   window.scrollTo(0,0);syncNotifToggle();
 }
-function examPage(noPush){var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
+function examPage(noPush){localStorage.setItem('rrView',JSON.stringify({p:'exam'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<button class="back" onclick="home()">← Wapas</button>
   <h2 class="page">NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
     const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
@@ -291,7 +291,7 @@ function examPage(noPush){var mb=document.getElementById('menuBtn');if(mb)mb.sty
   }).join('');
   window.scrollTo(0,0);
 }
-function shiftPage(date,shift,noPush){var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
+function shiftPage(date,shift,noPush){localStorage.setItem('rrView',JSON.stringify({p:'shift',date:date,shift:shift}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
   const sh=DATA.shifts.find(x=>x.date===date&&x.shift===shift);
   window._sh=sh;
   const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
@@ -386,11 +386,12 @@ function submitTest(){clearInterval(window._qt);
 fetch('https://raw.githubusercontent.com/shailuk2023-create/railradar/main/data.json?t='+Date.now()).catch(()=>fetch('data.json?t='+Date.now())).then(r=>r.json()).then(d=>{
   DATA=d;
   document.getElementById('updated').textContent='● LIVE Update • '+d.updated;
-  home();
+  try{var v=JSON.parse(localStorage.getItem('rrView')||'{}');if(v.p==='exam')examPage(true);else if(v.p==='shift'&&v.date)shiftPage(v.date,v.shift,true);else home(true)}catch(e){home(true)}
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card"><b>Data load nahi hua.</b><br><br><button class="back" onclick="location.reload()">Dobara Try Karo</button></div>'});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>r.update(),3600000)}).catch(()=>{});setInterval(()=>{fetch('https://raw.githubusercontent.com/shailuk2023-create/railradar/main/data.json?t='+Date.now()).catch(()=>fetch('data.json?t='+Date.now())).then(r=>r.json()).then(d=>{if(d.updated!==DATA.updated)location.reload()}).catch(()=>{})},3600000);
 let _install=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_install=e});
+function refreshApp(){closeDrawer();var v={};try{v=JSON.parse(localStorage.getItem('rrView')||'{}')}catch(e){} if(v.p==='shift')return; location.reload()}
 function installApp(){if(_install){_install.prompt()}else alert('Browser menu se "Add to Home Screen / Install App" chuno')}
 async function toggleNotif(el){
  if(el.checked){
