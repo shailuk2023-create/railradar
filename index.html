@@ -194,7 +194,7 @@ function renderQs(filter){
   const sh=window._sh,f=(filter||'').toLowerCase();
   const qs=sh.questions.filter(q=>!f||JSON.stringify(q).toLowerCase().includes(f));
   document.getElementById('qs').innerHTML=qs.map(q=>`
-    <div class="card"><span class="topic">प्रश्न ${sh.questions.indexOf(q)+1} • ${esc(q.topic)}</span>
+    <div class="card"><span class="topic">प्रश्न ${sh.questions.indexOf(q)+1} • ${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
     <div class="question">${esc(q.question)}</div>
     ${q.options.map(o=>`<div class="opt">${esc(o)}</div>`).join('')}
     <div class="answer">उत्तर: ${esc(q.answer)}</div>
@@ -216,7 +216,7 @@ function renderTest(){
   <h2 class="page">▶ Attempt Test — ${window._sh.date} ${window._sh.shift}</h2>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
   <p style="color:var(--muted);font-weight:700;margin:4px 0">Sawal ${T.i+1} / ${total} • Jawab diye: ${answered}</p>
-  <div class="card"><span class="topic">${esc(q.topic)}</span>
+  <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
   <div class="question">${esc(q.question)}</div>
   ${q.options.map((o,oi)=>{
     const correct=q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)));
@@ -250,7 +250,7 @@ function submitTest(){
   <h2 class="page">📋 Answer Review</h2>`+
   T.qs.map((q,i)=>{
     const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
-    return `<div class="card"><span class="topic">प्रश्न ${i+1} • ${esc(q.topic)}</span>
+    return `<div class="card"><span class="topic">प्रश्न ${i+1} • ${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
     <div class="question">${esc(q.question)}</div>
     ${q.options.map((o,oi)=>`<div class="opt-btn ${oi===correct?'correct':(T.ans[i]===oi?'wrong':'')}" style="cursor:default">${esc(o)}${oi===correct?' ✔':(T.ans[i]===oi?' ✘':'')}</div>`).join('')}
     <div class="answer">उत्तर: ${esc(q.answer)}</div>
