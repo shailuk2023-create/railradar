@@ -101,9 +101,29 @@ h2.page{color:#e0e7ff}
 .score{color:#c4b5fd}
 footer{color:#94a3b8}
 @media(max-width:640px){.shift-card{flex-direction:column;align-items:stretch}.shift-card .badge{align-self:flex-start}.question{font-size:19px}.card{padding:16px}}
+
+/* Light theme default + toggle */
+body.light{background:linear-gradient(180deg,#e0e7ff,#f8fafc 340px);color:#0f172a}
+body.light .exam-card{background:#fff;color:#0f172a;border-color:#c7d2fe}
+body.light .exam-card h2{color:#3730a3}
+body.light .exam-card p{color:#64748b}
+body.light .shift-card,body.light .card,body.light .stat{background:#fff;color:#0f172a;border-color:#e2e8f0}
+body.light .shift-card h3,body.light .question{color:#0f172a}
+body.light h2.page{color:#312e81}
+body.light .topic{background:#e0e7ff;color:#3730a3}
+body.light .opt,body.light .opt-btn{background:#f8fafc;color:#0f172a;border-color:#e2e8f0}
+body.light .opt-btn.selected{background:#e0e7ff;border-color:#4f46e5}
+body.light .answer{background:#ecfdf5;color:#065f46}
+body.light .sol{background:#fffbeb;color:#92400e}
+body.light .exp-item{background:#eff6ff;color:#1e3a8a}
+body.light #search{background:#fff;color:#0f172a}
+body.light footer{color:#64748b}
+#themeBtn{position:fixed;top:14px;right:14px;z-index:50;background:rgba(255,255,255,.92);border:2px solid #c7d2fe;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.quiz-feedback{margin-top:14px}
 </style>
 </head>
-<body>
+<body class="light">
+<button id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
 <header>
 <div class="logo">📡</div>
 <h1>RailRadar</h1>
@@ -114,6 +134,8 @@ footer{color:#94a3b8}
 <footer>📡 RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
 <script>
 let DATA=null;
+function toggleTheme(){const b=document.body;b.classList.toggle('light');document.getElementById('themeBtn').textContent=b.classList.contains('light')?'🌙 Dark':'☀️ Light';try{localStorage.setItem('rrTheme',b.classList.contains('light')?'light':'dark')}catch(e){}}
+try{if(localStorage.getItem('rrTheme')==='dark'){document.body.classList.remove('light');document.getElementById('themeBtn').textContent='☀️ Light'}}catch(e){}
 const EXAMS=[
  {img:'images/ntpc-gr.webp',name:'NTPC Graduate',sub:'CEN 06/2026 • CBT-1',live:true},
  {img:'images/ntpc-ug.webp',name:'NTPC Undergraduate',sub:'CEN 07/2026 • CBT-1',live:false},
@@ -196,7 +218,13 @@ function renderTest(){
   <p style="color:var(--muted);font-weight:700;margin:4px 0">Sawal ${T.i+1} / ${total} • Jawab diye: ${answered}</p>
   <div class="card"><span class="topic">${esc(q.topic)}</span>
   <div class="question">${esc(q.question)}</div>
-  ${q.options.map((o,oi)=>`<button class="opt-btn ${T.ans[T.i]===oi?'selected':''}" onclick="pick(${oi})">${esc(o)}</button>`).join('')}
+  ${q.options.map((o,oi)=>{
+    const correct=q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)));
+    const picked=T.ans[T.i]!==undefined;
+    const cls=picked?(oi===correct?'correct':(T.ans[T.i]===oi?'wrong':'')):'';
+    return `<button class="opt-btn ${cls}" ${picked?'disabled':''} onclick="pick(${oi})">${esc(o)}${picked&&oi===correct?' ✔':(picked&&T.ans[T.i]===oi?' ✘':'')}</button>`;
+  }).join('')}
+  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'✅ Sahi Jawab!':'❌ Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${esc(q.solution)}</div></div>`:''}
   <div class="test-nav">
     <button class="back" ${T.i===0?'disabled style="opacity:.4"':''} onclick="T.i--;renderTest()">← Pichla</button>
     ${T.i<total-1?`<button class="back" onclick="T.i++;renderTest()">Agla →</button>`:''}
