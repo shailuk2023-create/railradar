@@ -157,6 +157,14 @@ body:not(.light) .quiz-meta{color:#c7d2fe}
  .shift-card{padding:14px 12px}
  body{font-size:16px}
 }
+
+.palette-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;align-items:flex-end;justify-content:center}
+.palette-modal.open{display:flex}
+.palette-sheet{background:#fff;width:100%;max-width:560px;max-height:72vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+body:not(.light) .palette-sheet{background:#171c3a;color:#fff}
+.quiz-bottom{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;background:rgba(255,255,255,.96);border-top:1.5px solid #e2e8f0;padding:10px 4px;margin-top:16px}
+body:not(.light) .quiz-bottom{background:rgba(23,28,58,.96)}
+.icon-btn{width:48px;height:48px;border-radius:14px;border:2px solid #c7d2fe;background:#eef2ff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body class="light">
@@ -264,8 +272,7 @@ function renderTest(){
   <h2 class="page">${window._sh.date} — ${window._sh.shift}</h2>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
   <div class="quiz-meta"><span>Sawal ${T.i+1} / ${total}</span><span>Jawab diye: ${answered}</span><span>Bache: ${total-answered}</span><span>Time: <span id="qtimer">00:00</span></span></div>
-  <div class="palette">${T.qs.map((_,pi)=>`<button class="${T.ans[pi]!==undefined?'answered':''} ${pi===T.i?'current':''}" onclick="T.i=${pi};renderTest()">${pi+1}</button>`).join('')}</div>
-  <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
+    <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
   <div class="question">${esc(q.question)}</div>
   ${q.options.map((o,oi)=>{
     const correct=q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)));
@@ -273,11 +280,17 @@ function renderTest(){
     const cls=picked?(oi===correct?'correct':(T.ans[T.i]===oi?'wrong':'')):'';
     return `<button class="opt-btn ${cls}" ${picked?'disabled':''} onclick="pick(${oi})">${esc(o)}${picked&&oi===correct?' ✔':(picked&&T.ans[T.i]===oi?' ✘':'')}</button>`;
   }).join('')}
-  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'Sahi Jawab!':'Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${esc(q.solution)}</div></div>`:''}
-  <div class="test-nav">
-    <button class="back" ${T.i===0?'disabled style="opacity:.4"':''} onclick="T.i--;renderTest()">← Pichla</button>
-    ${T.i<total-1?`<button class="back" onclick="T.i++;renderTest()">Agla →</button>`:''}
-    <button class="test-btn" onclick="submitTest()">✔ Submit Test</button>
+  ${T.ans[T.i]!==undefined?`<div class="quiz-feedback"><div class="answer">${T.ans[T.i]===q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)))?'Sahi Jawab!':'Galat — Sahi jawab: '+esc(q.answer)}</div><div class="sol"><b>Solution:</b> ${esc(q.solution)}</div><div class="exp-head">One-Liners / Expected Sawal:</div>${q.expected.map(e=>`<div class="exp-item">• ${esc(e)}</div>`).join('')}</div>`:''}
+  <div class="quiz-bottom">
+    <button class="back" style="margin:0" ${T.i===0?'disabled style="opacity:.4;margin:0"':''} onclick="T.i--;renderTest()">← Pichla</button>
+    <button class="icon-btn" title="Sawal List" onclick="document.getElementById('paletteModal').classList.add('open')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#3730a3" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    ${T.i<total-1?`<button class="back" style="margin:0" onclick="T.i++;renderTest()">Agla →</button>`:`<button class="test-btn" onclick="submitTest()">Submit Test</button>`}
+  </div>
+  <div class="palette-modal" id="paletteModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="palette-sheet"><h3 style="margin:0 0 6px">Sawal List</h3>
+    <p style="margin:0 0 10px;color:#475569">Green = jawab diya • Number dabakar sawal par jao</p>
+    <div class="palette">${T.qs.map((_,pi)=>`<button class="${T.ans[pi]!==undefined?'answered':''} ${pi===T.i?'current':''}" onclick="T.i=${pi};renderTest()">${pi+1}</button>`).join('')}</div>
+    <button class="test-btn" style="width:100%" onclick="submitTest()">Submit Test</button></div>
   </div></div>`;
 }
 function pick(oi){T.ans[T.i]=oi;renderTest()}
