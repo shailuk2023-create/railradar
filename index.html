@@ -165,6 +165,7 @@ body:not(.light) .palette-sheet{background:#171c3a;color:#fff}
 .quiz-bottom{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;background:rgba(255,255,255,.96);border-top:1.5px solid #e2e8f0;padding:10px 4px;margin-top:16px}
 body:not(.light) .quiz-bottom{background:rgba(23,28,58,.96)}
 .icon-btn{width:48px;height:48px;border-radius:14px;border:2px solid #c7d2fe;background:#eef2ff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+body.inner header{display:none}
 </style>
 </head>
 <body class="light">
@@ -209,7 +210,7 @@ window.addEventListener('popstate',function(){
   else if(v==='quiz'&&window._sh)shiftPage(window._sh.date,window._sh.shift,true);
   else if(v.startsWith('shift:')){const parts=v.split(':');shiftPage(parts[1],parts[2],true)}
 });
-function home(noPush){if(!noPush)navPush('home');document.body.classList.remove('quiz');
+function home(noPush){document.body.classList.remove('inner');if(!noPush)navPush('home');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML='<div class="exam-grid">'+EXAMS.map(e=>`
     <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
       <img src="${e.img}" alt="${e.name}"><h2>${e.name}</h2><p>${e.sub}</p>
@@ -217,7 +218,7 @@ function home(noPush){if(!noPush)navPush('home');document.body.classList.remove(
     </div>`).join('')+'</div>';
   window.scrollTo(0,0);
 }
-function examPage(noPush){if(!noPush)navPush('exam');document.body.classList.remove('quiz');
+function examPage(noPush){document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<button class="back" onclick="home()">← Wapas</button>
   <h2 class="page">NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
     const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
@@ -228,7 +229,7 @@ function examPage(noPush){if(!noPush)navPush('exam');document.body.classList.rem
   }).join('');
   window.scrollTo(0,0);
 }
-function shiftPage(date,shift,noPush){if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
+function shiftPage(date,shift,noPush){document.body.classList.add('inner');if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
   const sh=DATA.shifts.find(x=>x.date===date&&x.shift===shift);
   window._sh=sh;
   const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
