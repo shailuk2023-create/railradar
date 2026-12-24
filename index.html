@@ -217,7 +217,76 @@ mark{background:linear-gradient(180deg,transparent 55%,#fde68a 55%);color:inheri
 .quiz-feedback{margin-top:12px}.answer{background:#dcfce7;border-left:6px solid #22c55e;padding:11px 14px;border-radius:0 12px 12px 0;font-weight:800;color:#14532d}
 .quiz-bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1.5px solid #e2e8f0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;z-index:60}
 .test-btn{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-family:inherit;cursor:pointer}
-body.quiz main{padding-bottom:90px}</style>
+body.quiz main{padding-bottom:90px}
+/* ===== Shift Analysis v3 (stylish) ===== */
+.shift-hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 20px;margin:6px 0 16px;color:#fff;background:linear-gradient(125deg,#1e3a8a 0%,#2563eb 55%,#f97316 130%);box-shadow:0 18px 40px rgba(30,58,138,.35)}
+.shift-hero:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:34px solid rgba(255,255,255,.10);right:-110px;top:-150px}
+.shift-hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:22px solid rgba(249,115,22,.35);right:-40px;bottom:-120px}
+.shift-hero .sh-date{font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.9;position:relative;z-index:1}
+.shift-hero h2{margin:2px 0 4px;font-size:clamp(26px,5.4vw,36px);line-height:1.2;position:relative;z-index:1}
+.shift-hero .sh-sub{opacity:.94;font-size:15.5px;position:relative;z-index:1}
+.sh-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.sh-stat{flex:1;min-width:100px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:10px 8px;text-align:center;backdrop-filter:blur(4px)}
+.sh-stat b{display:block;font-size:26px;line-height:1.1}
+.sh-stat span{font-size:12.5px;font-weight:700;opacity:.92}
+.sh-levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.sh-lvl{background:rgba(255,255,255,.95);color:#1e3a8a;font-size:13.5px;font-weight:800;padding:5px 13px;border-radius:999px}
+.sh-lvl b{color:#ea580c}
+.sh-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.sh-actions button{flex:1;min-width:150px;border:0;border-radius:14px;padding:13px 16px;font-size:16.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.sh-test{background:linear-gradient(120deg,#f97316,#ea580c);color:#fff;box-shadow:0 10px 24px rgba(234,88,12,.45)}
+.sh-all{background:#fff;color:#1e3a8a}
+.analysis-card{background:linear-gradient(160deg,#fff7ed,#fff);border:1.5px solid #fed7aa;border-left:7px solid #f97316;border-radius:18px;padding:16px 18px;margin:0 0 16px;box-shadow:0 10px 26px rgba(249,115,22,.12);color:#431407}
+body:not(.light) .analysis-card{background:linear-gradient(160deg,#2a1a08,#171c3a);color:#ffedd5;border-color:rgba(249,115,22,.4)}
+.analysis-card h3{margin:0 0 6px;font-size:18px;color:#c2410c}
+body:not(.light) .analysis-card h3{color:#fdba74}
+.analysis-card p{margin:0;font-size:16.5px;line-height:1.65}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.cat-chip{flex:0 1 auto;border:2px solid #e2e8f0;background:#fff;color:#334155;border-radius:999px;padding:7px 15px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s}
+body:not(.light) .cat-chip{background:#171c3a;color:#c7d2fe;border-color:rgba(129,140,248,.35)}
+.cat-chip.on{color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(15,23,42,.22)}
+.cat-chip .n{opacity:.75;font-weight:700}
+.q-search{width:100%;padding:13px 17px;font-size:16.5px;border:2px solid #bfdbfe;border-radius:14px;margin:8px 0 4px;outline:none;background:#fff;font-family:inherit}
+.q-search:focus{border-color:#2563eb}
+body:not(.light) .q-search{background:#11162f;color:#fff;border-color:rgba(129,140,248,.45)}
+.cat-head{display:flex;align-items:center;gap:11px;margin:26px 0 12px}
+.cat-head .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0;box-shadow:0 10px 22px rgba(15,23,42,.22)}
+.cat-head h3{margin:0;font-size:21px;line-height:1.25}
+.cat-head .cnt{font-size:13.5px;font-weight:800;color:#64748b}
+body:not(.light) .cat-head .cnt{color:#a5b4fc}
+.cat-head .bar{flex:1;height:5px;border-radius:99px;opacity:.85}
+.qcard{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 12px 30px rgba(15,23,42,.07);border-top:6px solid var(--cat,#2563eb)}
+body:not(.light) .qcard{background:linear-gradient(160deg,#171c3a,#10142c);border-color:rgba(129,140,248,.3);color:#e5e7eb}
+.q-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.q-num{width:38px;height:38px;border-radius:50%;background:var(--cat,#2563eb);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px rgba(15,23,42,.25)}
+.q-topic{font-size:14px;font-weight:800;padding:5px 13px;border-radius:999px;background:var(--catbg,#eff6ff);color:var(--cat,#1d4ed8)}
+.q-verify{margin-left:auto;font-size:12.5px;font-weight:900;color:#047857;background:#d1fae5;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.q-verify.low{color:#92400e;background:#fef3c7}
+.q-text{font-size:19px;font-weight:800;line-height:1.5;margin:2px 0 13px;color:#0f172a}
+body:not(.light) .q-text{color:#fff}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:600px){.q-opts{grid-template-columns:1fr}}
+.q-opt{display:flex;gap:10px;align-items:center;padding:10px 13px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:13px;font-size:16.5px;line-height:1.45}
+body:not(.light) .q-opt{background:rgba(255,255,255,.05);border-color:rgba(148,163,184,.25)}
+.q-opt .ltr{width:28px;height:28px;border-radius:50%;background:#e2e8f0;color:#334155;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}
+.q-opt.right{background:#dcfce7;border-color:#22c55e;color:#14532d;font-weight:800}
+.q-opt.right .ltr{background:#22c55e;color:#fff}
+.q-opt .tick{margin-left:auto;font-weight:900;color:#16a34a}
+.q-ans{margin-top:13px;background:linear-gradient(120deg,#059669,#10b981);color:#fff;border-radius:13px;padding:11px 15px;font-size:17px;font-weight:900;box-shadow:0 8px 20px rgba(5,150,105,.3)}
+.q-sol{margin-top:10px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:13px;padding:12px 15px;font-size:16.5px;line-height:1.65;color:#78350f}
+body:not(.light) .q-sol{background:rgba(245,158,11,.12);color:#fde68a;border-color:rgba(245,158,11,.35)}
+.q-sol b{color:#b45309}
+body:not(.light) .q-sol b{color:#fbbf24}
+.q-exp{margin-top:12px;background:#eff6ff;border:1.5px dashed #93c5fd;border-radius:13px;padding:12px 15px}
+body:not(.light) .q-exp{background:rgba(59,130,246,.10);border-color:rgba(147,197,253,.4)}
+.q-exp h4{margin:0 0 8px;font-size:15.5px;color:#1e40af}
+body:not(.light) .q-exp h4{color:#93c5fd}
+.q-exp ul{margin:0;padding:0;list-style:none}
+.q-exp li{position:relative;padding:6px 0 6px 26px;font-size:16px;line-height:1.6;border-bottom:1px solid rgba(147,197,253,.35)}
+.q-exp li:last-child{border-bottom:0}
+.q-exp li:before{content:"★";position:absolute;left:2px;color:#f59e0b;font-size:15px}
+@media(max-width:640px){.qcard{padding:15px 13px 12px}.q-text{font-size:17.5px}.q-opt{font-size:15.5px;padding:9px 11px}.q-sol,.q-exp li{font-size:15.5px}.shift-hero{padding:18px 15px 15px}.sh-stat b{font-size:22px}}
+</style>
 </head>
 <body class="light">
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -261,7 +330,7 @@ const EXAMS=[
 const GR_SHIFTS=[
  {date:'23 December 2026',shift:'Shift 1',live:true},
  {date:'23 December 2026',shift:'Shift 2',live:true},
- {date:'23 December 2026',shift:'Shift 3',live:false},
+ {date:'23 December 2026',shift:'Shift 3',live:true},
  {date:'24 December 2026',shift:'All Shifts',live:false},
  {date:'28 December 2026',shift:'All Shifts',live:false},
  {date:'29 December 2026',shift:'All Shifts',live:false},
@@ -300,35 +369,71 @@ function examPage(noPush){localStorage.setItem('rrView',JSON.stringify({p:'exam'
   }).join('');
   window.scrollTo(0,0);
 }
+const CATS=[
+ {name:'History',hi:'इतिहास',icon:'🏛️',color:'#b45309',bg:'#fef3c7',keys:['प्रशस्ति','समुद्रगुप्त','पिटक','पाषाण','त्रिपक्षीय','पुजारी','चोल','कन्नौज','रॉलेट','टैगोर','गांधी','फाहियान','मोहनजोदड़ो','इतिहास','गुप्त','मौर्य','मुगल','सुल्तान','आंदोलन','युद्ध','विजयनगर','भक्ति','सूफी','शिवाजी','अकबर','अशोक','हड़प्पा','सिंधु','History','Ancient','Medieval','Modern','IVC','Stone Age','Tripartite','Chola','Kannauj','Black Act','Tagore','Gandhi','Fa-Hien','Dancing Girl','Sutta','Samudragupta','Prayag','Battle','Mughal','Sultan','Akbar','Ashoka','Harappa']},
+ {name:'Polity',hi:'राजव्यवस्था',icon:'⚖️',color:'#1d4ed8',bg:'#dbeafe',keys:['अनुच्छेद','मौलिक','POCSO','संघ सूची','प्राक्कलन','DPSP','संविधान','संसद','राष्ट्रपति','राज्यपाल','पंचायत','Article','Fundamental','Union List','Estimates','Polity','Constitution','Parliament','President']},
+ {name:'Science',hi:'विज्ञान',icon:'🔬',color:'#059669',bg:'#d1fae5',keys:['मृगतृष्णा','अभिक्रिया','आयनिक','द्विखंडन','विखंडन','यूग्लीना','प्रतिरोध','कोशिका','रदरफोर्ड','बोर','गतिज','न्यूटन','विज्ञान','परमाणु','Mirage','Reaction','Ionic','Fission','Fragmentation','Euglena','Resistance','Cell','Rutherford','Bohr','SI Unit','Newton','Science','Atom']},
+ {name:'Geography',hi:'भूगोल',icon:'🌍',color:'#0891b2',bg:'#cffafe',keys:['महाद्वीपीय','सैडल','जैविक खेती','जनसंख्या घनत्व','चारागाह','नदी','पर्वत','झील','बांध','Shelf','Peak','density','Grazing','River','Geography']},
+ {name:'Economy',hi:'अर्थव्यवस्था',icon:'📈',color:'#7c3aed',bg:'#ede9fe',keys:['MPC','CRR','SLR','RBI','HDI','सूचकांक','बैंकिंग','बजट','GST','मौद्रिक','Banking','Economy','Budget','Index']},
+ {name:'Current Affairs',hi:'करंट अफेयर्स',icon:'📰',color:'#ea580c',bg:'#ffedd5',keys:['सैन्य अभ्यास','अग्नि मिसाइल','5G','पुरस्कार','नवी पिल्लई','AI दिवस','पद्म','Mountain Guardian','Dharma Guardian','MIRV','Award','Navi Pillay','Safe AI','Uday Kotak','अभ्यास','योजना']},
+ {name:'Computer',hi:'कंप्यूटर',icon:'💻',color:'#475569',bg:'#e2e8f0',keys:['कंप्यूटर','ग्राफिक्स टैबलेट','प्लॉटर','Ctrl','Computer','Tablet','Digitizer','Plotter','Shortcut','ATM']},
+ {name:'Static GK',hi:'स्टैटिक GK',icon:'🎭',color:'#db2777',bg:'#fce7f3',keys:['नृत्य','मंदिर','पुस्तक','कुचीपुड़ी','रामायण','Dance','Temples','Books','Kuchipudi','Sattriya','लोक']},
+];
+function catOf(q){const t=(q.topic||'');for(const c of CATS){if(c.keys.some(k=>t.includes(k)))return c}return CATS[CATS.length-1]}
 function shiftPage(date,shift,noPush){localStorage.setItem('rrView',JSON.stringify({p:'shift',date:date,shift:shift}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
   const sh=DATA.shifts.find(x=>x.date===date&&x.shift===shift);
-  window._sh=sh;
+  window._sh=sh;window._cat='All';window._q='';
   const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
+  const ver=sh.questions.filter(q=>(q.verify||2)>=2).length;
+  const counts={};sh.questions.forEach(q=>{const c=catOf(q).name;counts[c]=(counts[c]||0)+1});
+  const chips=[{name:'All',hi:'सभी',color:'#1e3a8a',n:sh.questions.length}].concat(CATS.filter(c=>counts[c.name]).map(c=>({name:c.name,hi:c.hi,color:c.color,n:counts[c.name]})));
   document.getElementById('app').innerHTML=`<button class="back" onclick="examPage()">← Shifts</button>
-  <h2 class="page">${date} — ${shift}</h2>
-  <div class="stats">
-    <div class="stat"><b>${sh.questions.length}</b><span>Actual GK Topics</span></div>
-    <div class="stat"><b>${exp}</b><span>Expected PYQ Sawal</span></div>
-    <div class="stat"><b>GK</b><span>Main Focus</span></div>
+  <div class="shift-hero">
+    <div class="sh-date">📅 ${date}</div>
+    <h2>${shift} — Shift Analysis</h2>
+    <div class="sh-sub">Actual GK sawal • Answer-Solution • Expected PYQ</div>
+    <div class="sh-stats">
+      <div class="sh-stat"><b>${sh.questions.length}</b><span>Actual GK Topics</span></div>
+      <div class="sh-stat"><b>${exp}</b><span>Expected PYQ</span></div>
+      <div class="sh-stat"><b>${ver}</b><span>✔ Verified (2+ sources)</span></div>
+    </div>
+    ${sh.levels?'<div class="sh-levels">'+sh.levels.map(l=>`<span class="sh-lvl">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
+    <div class="sh-actions">
+      <button class="sh-all" onclick="window._cat='All';window._q='';document.getElementById('qSearch').value='';renderQs();document.getElementById('qs').scrollIntoView({behavior:'smooth'})">📚 All Questions</button>
+      <button class="sh-test" onclick="startTest()">▶ Attempt Test</button>
+    </div>
   </div>
-  ${sh.levels?'<div class="levels" style="margin:12px 0 2px">'+sh.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
-  <div style="display:none">
-  </div>
-  
-  ${sh.analysis?`<div class="card" style="margin:14px 0"><b>Shift Analysis</b><div style="margin-top:6px">${hl(sh.analysis)}</div></div>`:''}<div id="qs"></div>`;
-  renderQs(''); window.scrollTo(0,0);
+  ${sh.analysis?`<div class="analysis-card"><h3>📊 Shift Analysis — Pattern</h3><p>${hl(sh.analysis)}</p></div>`:''}
+  <div class="cat-chips" id="catChips">${chips.map(c=>`<button class="cat-chip ${c.name==='All'?'on':''}" data-cat="${c.name}" style="${c.name==='All'?'background:'+c.color:''}" onclick="setCat('${c.name}','${c.color}')">${c.hi} <span class="n">(${c.n})</span></button>`).join('')}</div>
+  <input class="q-search" id="qSearch" type="search" placeholder="🔍 Sawal / topic khojo..." oninput="window._q=this.value;renderQs()">
+  <div id="qs"></div>`;
+  renderQs(); window.scrollTo(0,0);
 }
-function renderQs(filter){
-  const sh=window._sh,f=(filter||'').toLowerCase();
-  const qs=sh.questions.filter(q=>!f||JSON.stringify(q).toLowerCase().includes(f));
-  document.getElementById('qs').innerHTML=qs.map(q=>`
-    <div class="card"><span class="topic">प्रश्न ${sh.questions.indexOf(q)+1} • ${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>
-    <div class="question">${esc(q.question)}</div>
-    ${q.options.map(o=>`<div class="opt">${esc(o)}</div>`).join('')}
-    <div class="answer">उत्तर: ${esc(q.answer)}</div>
-    <div class="sol"><b>Solution:</b> ${hl(q.solution)}</div>
-    <div class="exp-head">इसी Topic से Expected PYQ-जैसे Sawal:</div>
-    ${q.expected.map(e=>`<div class="exp-item">• ${hl(e)}</div>`).join('')}</div>`).join('')||'<p>Koi sawal nahi mila.</p>';
+function setCat(name,color){window._cat=name;
+  document.querySelectorAll('#catChips .cat-chip').forEach(b=>{const on=b.dataset.cat===name;b.classList.toggle('on',on);b.style.background=on?color:''});
+  renderQs();
+}
+function renderQs(){
+  const sh=window._sh,f=(window._q||'').toLowerCase(),cat=window._cat||'All';
+  const list=sh.questions.map((q,i)=>({q,i,c:catOf(q)})).filter(x=>(cat==='All'||x.c.name===cat)&&(!f||JSON.stringify(x.q).toLowerCase().includes(f)));
+  if(!list.length){document.getElementById('qs').innerHTML='<div class="analysis-card"><p>Koi sawal nahi mila.</p></div>';return}
+  let html='',lastCat='';
+  list.forEach(({q,i,c})=>{
+    if(cat==='All'&&c.name!==lastCat){lastCat=c.name;const n=list.filter(x=>x.c.name===c.name).length;
+      html+=`<div class="cat-head"><div class="ic" style="background:${c.color}">${c.icon}</div><div><h3 style="color:${c.color}">${c.hi} <span style="font-size:15px">(${c.name})</span></h3><div class="cnt">${n} sawal</div></div><div class="bar" style="background:${c.color}"></div></div>`;}
+    const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
+    const v=q.verify||2;
+    html+=`<div class="qcard" style="--cat:${c.color};--catbg:${c.bg}">
+    <div class="q-top"><div class="q-num">${i+1}</div><span class="q-topic">${c.icon} ${esc(q.topic)}</span><span class="q-verify ${v>=2?'':'low'}">${v>=2?'✔ Verified ('+v+' sources)':'⚠ Verify '+v}</span></div>
+    <div class="q-text">${esc(q.question)}</div>
+    <div class="q-opts">${q.options.map((o,oi)=>{const m=o.match(/^\(([a-dA-D])\)\s*(.*)$/);const ltr=m?m[1]:String.fromCharCode(97+oi);const txt=m?m[2]:o;
+      return `<div class="q-opt ${oi===correct?'right':''}"><span class="ltr">${ltr}</span><span>${esc(txt)}</span>${oi===correct?'<span class="tick">✔</span>':''}</div>`}).join('')}</div>
+    <div class="q-ans">✅ उत्तर: ${esc(q.answer)}</div>
+    <div class="q-sol"><b>💡 Solution:</b> ${hl(q.solution)}</div>
+    <div class="q-exp"><h4>🎯 इसी Topic से Expected PYQ-जैसे Sawal</h4><ul>${q.expected.map(e=>`<li>${hl(e)}</li>`).join('')}</ul></div>
+    </div>`;
+  });
+  document.getElementById('qs').innerHTML=html;
 }
 
 let T=null;
