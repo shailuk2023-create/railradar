@@ -286,12 +286,11 @@ body:not(.light) .q-exp h4{color:#93c5fd}
 .q-exp li:last-child{border-bottom:0}
 .q-exp li:before{content:"★";position:absolute;left:2px;color:#f59e0b;font-size:15px}
 @media(max-width:640px){.qcard{padding:15px 13px 12px}.q-text{font-size:17.5px}.q-opt{font-size:15.5px;padding:9px 11px}.q-sol,.q-exp li{font-size:15.5px}.shift-hero{padding:18px 15px 15px}.sh-stat b{font-size:22px}}
-#splash{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .45s}#splash img{width:min(78vw,340px);height:auto}#splash.hide{opacity:0;pointer-events:none}
 #updToast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#16294d;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.35s;z-index:9998;white-space:nowrap}#updToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body class="light">
-<div id="updToast"></div><div id="splash"><img src="images/logo-v2-full.png" alt="RailRadar"></div>
+<div id="updToast"></div>
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer">
@@ -321,7 +320,6 @@ body:not(.light) .q-exp h4{color:#93c5fd}
 </nav>
 <footer>RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
 <script>
-setTimeout(function(){var s=document.getElementById("splash");if(s){s.classList.add("hide");setTimeout(function(){s.remove()},500)}},900);
 let DATA=null;
 function toggleTheme(){const b=document.body;b.classList.toggle('light');document.getElementById('themeBtn').textContent=b.classList.contains('light')?'Dark Theme':'Light Theme';try{localStorage.setItem('rrTheme',b.classList.contains('light')?'light':'dark')}catch(e){}}
 try{if(localStorage.getItem('rrTheme')==='dark'){document.body.classList.remove('light');document.getElementById('themeBtn').textContent='Light Theme'}}catch(e){}
