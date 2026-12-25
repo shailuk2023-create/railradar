@@ -354,7 +354,7 @@ window.addEventListener('popstate',function(){
   else if(v==='quiz'&&window._sh)shiftPage(window._sh.date,window._sh.shift,true);
   else if(v.startsWith('shift:')){const parts=v.split(':');shiftPage(parts[1],parts[2],true)}
 });
-function home(noPush){localStorage.setItem('rrView',JSON.stringify({p:'home'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='flex';document.body.classList.remove('inner');if(!noPush)navPush('home');document.body.classList.remove('quiz');
+function home(noPush){sessionStorage.setItem('rrView',JSON.stringify({p:'home'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='flex';document.body.classList.remove('inner');if(!noPush)navPush('home');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<h2 class="page">Exam Chuno</h2><div class="exam-grid">`+EXAMS.map(e=>`
     <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
       <img src="${e.img}" alt="${e.name}"><h2>${e.name}</h2><p>${e.sub}</p>
@@ -362,7 +362,7 @@ function home(noPush){localStorage.setItem('rrView',JSON.stringify({p:'home'}));
     </div>`).join('')+'</div>'
   window.scrollTo(0,0);syncNotifToggle();
 }
-function examPage(noPush){localStorage.setItem('rrView',JSON.stringify({p:'exam'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
+function examPage(noPush){sessionStorage.setItem('rrView',JSON.stringify({p:'exam'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<button class="back" onclick="home()">← Wapas</button>
   <h2 class="page">NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
     const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
@@ -384,7 +384,7 @@ const CATS=[
  {name:'Static GK',hi:'स्टैटिक GK',icon:'🎭',color:'#db2777',bg:'#fce7f3',keys:['नृत्य','मंदिर','पुस्तक','कुचीपुड़ी','रामायण','Dance','Temples','Books','Kuchipudi','Sattriya','लोक']},
 ];
 function catOf(q){const t=(q.topic||'');for(const c of CATS){if(c.keys.some(k=>t.includes(k)))return c}return CATS[CATS.length-1]}
-function shiftPage(date,shift,noPush){localStorage.setItem('rrView',JSON.stringify({p:'shift',date:date,shift:shift}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
+function shiftPage(date,shift,noPush){sessionStorage.setItem('rrView',JSON.stringify({p:'shift',date:date,shift:shift}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('shift:'+date+':'+shift);document.body.classList.remove('quiz');
   const sh=DATA.shifts.find(x=>x.date===date&&x.shift===shift);
   window._sh=sh;window._cat='All';window._q='';
   const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
@@ -504,7 +504,7 @@ function submitTest(){clearInterval(window._qt);
 fetch('https://raw.githubusercontent.com/shailuk2023-create/railradar/main/data.json?t='+Date.now()).catch(()=>fetch('data.json?t='+Date.now())).then(r=>r.json()).then(d=>{
   DATA=d;
   document.getElementById('updated').textContent='● LIVE Update • '+d.updated;
-  try{var v=JSON.parse(localStorage.getItem('rrView')||'{}');if(v.p==='exam')examPage(true);else if(v.p==='shift'&&v.date)shiftPage(v.date,v.shift,true);else home(true)}catch(e){home(true)}
+  try{localStorage.removeItem('rrView')}catch(e){} try{var v=JSON.parse(sessionStorage.getItem('rrView')||'{}');if(v.p==='exam')examPage(true);else if(v.p==='shift'&&v.date)shiftPage(v.date,v.shift,true);else home(true)}catch(e){home(true)}
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card"><b>Data load nahi hua.</b><br><br><button class="back" onclick="location.reload()">Dobara Try Karo</button></div>'});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>r.update(),3600000)}).catch(()=>{});
@@ -549,7 +549,7 @@ function _applyLiveUpdate(){
  DATA=_pendingDATA;_pendingDATA=null;
  document.getElementById('updated').textContent='● LIVE Update • '+DATA.updated;
  const sy=window.scrollY;
- var v={};try{v=JSON.parse(localStorage.getItem('rrView')||'{}')}catch(e){}
+ var v={};try{v=JSON.parse(sessionStorage.getItem('rrView')||'{}')}catch(e){}
  if(v.p==='exam')examPage(true);else if(v.p==='shift'&&v.date)shiftPage(v.date,v.shift,true);else home(true);
  window.scrollTo(0,sy);
  _toast('✓ Naya update live ho gaya');
