@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="images/logo-192.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name="theme-color" content="#1e3a8a"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="images/logo-192.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name="theme-color" content="#16294d"><meta property="og:title" content="RailRadar"><meta property="og:image" content="images/logo-full.png"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RailRadar — NTPC Shift Analysis</title>
 <meta name="description" content="RailRadar: RRB NTPC har shift ke actual GK sawal, answer, solution aur expected PYQ sawal.">
 <style>
@@ -194,7 +194,7 @@ body:not(.light) .drawer{background:#171c3a;color:#fff}
 .drawer.open{left:0}
 .drawer-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:99}
 .drawer-overlay.open{display:block}
-.drawer img.logo{width:76px;height:76px;border-radius:50%;background:#fff}
+.drawer img.logo{width:130px;height:auto;border-radius:16px;background:#fff}
 
 .tabbar{display:none}
 @media(max-width:760px){
@@ -286,13 +286,15 @@ body:not(.light) .q-exp h4{color:#93c5fd}
 .q-exp li:last-child{border-bottom:0}
 .q-exp li:before{content:"★";position:absolute;left:2px;color:#f59e0b;font-size:15px}
 @media(max-width:640px){.qcard{padding:15px 13px 12px}.q-text{font-size:17.5px}.q-opt{font-size:15.5px;padding:9px 11px}.q-sol,.q-exp li{font-size:15.5px}.shift-hero{padding:18px 15px 15px}.sh-stat b{font-size:22px}}
+#splash{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .45s}#splash img{width:min(78vw,340px);height:auto}#splash.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body class="light">
+<div id="splash"><img src="images/logo-full.png" alt="RailRadar"></div>
 <button id="menuBtn" onclick="openDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer">
-<img class="logo" src="images/logo-192.png" alt="RailRadar">
+<img class="logo" src="images/logo-full.png" alt="RailRadar">
 <h2 style="margin:10px 0 2px">RailRadar</h2>
 <p style="margin:0;color:#64748b;font-size:14px">RRB NTPC Shift Analysis</p>
 <div class="setting-row"><div><b>Dark Theme</b><div style="color:#64748b;font-size:13px">Light / Dark mode</div></div>
@@ -305,7 +307,7 @@ body:not(.light) .q-exp h4{color:#93c5fd}
 </aside>
 <button id="themeBtn" style="display:none" onclick="toggleTheme()">Dark Theme</button>
 <header>
-<div class="logo"><img src="images/logo-512.png" alt="RailRadar" style="width:110px;height:110px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 14px 34px rgba(0,0,0,.35)"></div>
+<div class="logo"><img src="images/logo-full.png" alt="RailRadar" style="width:min(62vw,230px);height:auto;border-radius:22px;background:#fff;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35)"></div>
 <h1>RailRadar</h1>
 <p>RRB NTPC har shift ke actual GK sawal — neeche Answer-Solution aur topic se Expected PYQ sawal</p>
 <span class="pill" id="updated">Live Analysis</span>
@@ -318,6 +320,7 @@ body:not(.light) .q-exp h4{color:#93c5fd}
 </nav>
 <footer>RailRadar • NTPC GR / UG PYQ Pattern • Main Focus: NTPC Graduate<br>Naye verified sawal milte hi auto update</footer>
 <script>
+setTimeout(function(){var s=document.getElementById("splash");if(s){s.classList.add("hide");setTimeout(function(){s.remove()},500)}},900);
 let DATA=null;
 function toggleTheme(){const b=document.body;b.classList.toggle('light');document.getElementById('themeBtn').textContent=b.classList.contains('light')?'Dark Theme':'Light Theme';try{localStorage.setItem('rrTheme',b.classList.contains('light')?'light':'dark')}catch(e){}}
 try{if(localStorage.getItem('rrTheme')==='dark'){document.body.classList.remove('light');document.getElementById('themeBtn').textContent='Light Theme'}}catch(e){}
