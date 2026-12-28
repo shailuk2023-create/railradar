@@ -1,5 +1,5 @@
 {
- "updated": "28 December 2026, 1:50 PM IST",
+ "updated": "28 December 2026, 2:16 PM IST",
  "shifts": [
   {
    "date": "23 December 2026",
@@ -4416,7 +4416,7 @@
      "cls": "hard"
     }
    ],
-   "analysis": "28 Dec Shift 1 GK: abhi 11 sawal verified (2+ independent source — Aman Prayas + Rana Analysis, kuchh me NCERT for Govt Exam bhi) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (1857, Masahat, Tolkappiyam), Polity Article 131, Geography Nilgiri, Science (boiling point, Watt, budding), Static Ravi Shankar, CA 2026 awards (Jessie Buckley, Bad Bunny Grammy). Student reports ke hisab se GK statement-wise, current affairs zyada, Science NCERT type raha.",
+   "analysis": "28 Dec Shift 1 GK: abhi 12 sawal verified (2+ independent source — Aman Prayas + Rana Analysis, kuchh me NCERT for Govt Exam bhi) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (1857, Masahat, Tolkappiyam), Polity Article 131, Geography Nilgiri, Economy NaBFID (DFI), Science (boiling point, Watt, budding), Static Ravi Shankar, CA 2026 awards (Jessie Buckley, Bad Bunny Grammy). Student reports ke hisab se GK statement-wise, current affairs zyada, Science NCERT type raha.",
    "questions": [
     {
      "topic": "1857 के बाद भूमि जब्ती (1857 Confiscation)",
@@ -4538,6 +4538,30 @@
       "https://www.youtube.com/watch?v=Cpc5tLDA7bY",
       "https://www.youtube.com/watch?v=WajEnMQtvqU",
       "https://www.youtube.com/watch?v=Ka8AsMiIixk"
+     ]
+    },
+    {
+     "topic": "NaBFID — बुनियादी ढाँचा DFI (NaBFID)",
+     "category": "Economy",
+     "question": "वर्ष 2021 में भारत में बुनियादी ढाँचे के वित्त पोषण के लिए स्थापित प्रमुख विकास वित्त संस्थान (DFI) का नाम क्या है?",
+     "options": [
+      "(a) SIDBI",
+      "(b) NaBFID",
+      "(c) NABARD",
+      "(d) EXIM Bank"
+     ],
+     "answer": "(b) NaBFID",
+     "solution": "NaBFID यानी National Bank for Financing Infrastructure and Development — 2021 के अधिनियम से बना भारत का प्रमुख बुनियादी-ढाँचा विकास वित्त संस्थान (DFI) है। DFI का पूर्ण रूप Development Finance Institution होता है।",
+     "expected": [
+      "NaBFID का मुख्यालय मुंबई में है; यह दीर्घकालिक बुनियादी-ढाँचा परियोजनाओं को वित्त देता है।",
+      "NABARD कृषि-ग्रामीण विकास के लिए है, SIDBI लघु उद्योगों के लिए और EXIM Bank निर्यात-आयात के लिए — यही तीनों NaBFID से confuse होते हैं।",
+      "DFI = Development Finance Institution; NaBFID 2021 में संसद के अधिनियम द्वारा स्थापित हुआ।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=WajEnMQtvqU",
+      "https://www.youtube.com/watch?v=Ka8AsMiIixk",
+      "https://www.youtube.com/watch?v=O9SjHs85QWw"
      ]
     },
     {
