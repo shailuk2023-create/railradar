@@ -1,5 +1,5 @@
 {
- "updated": "28 December 2026, 10:30 PM IST",
+ "updated": "29 December 2026, 2:21 AM IST",
  "shifts": [
   {
    "date": "23 December 2026",
@@ -5647,7 +5647,7 @@
      "cls": "moderate"
     }
    ],
-   "analysis": "28 Dec Shift 3 GK: abhi 14 sawal verified (2+ independent source — NCERT for Govt Exam, Aman Prayas aur Rana Analysis detailed videos) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (Krishnadevaraya, Bismil-HRA, Doctrine of Lapse), Polity Article 243S, Geography black soil, Science (refraction, resistance, litmus, ethanol), Computer PowerPoint + Enter key, Static GK Rouf dance, CA World Government Summit Dubai + World Circular Economy Forum Gandhinagar.",
+   "analysis": "28 Dec Shift 3 GK: abhi 18 sawal verified (2+ independent source — NCERT for Govt Exam, Aman Prayas, Rana Analysis aur Study4U detailed videos) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (Krishnadevaraya, Bismil-HRA, Doctrine of Lapse), Polity Article 243S, Geography black soil + Thar kantedar van + kul prajanan dar, Science (refraction, resistance, litmus, ethanol), Computer PowerPoint + Enter key, Static GK Rouf dance, CA World Government Summit Dubai + World Circular Economy Forum Gandhinagar + World Meteorological Day theme + International Women's Day theme.",
    "questions": [
     {
      "topic": "कृष्णदेवराय — तुलुव वंश (Krishnadevaraya)",
@@ -5770,6 +5770,52 @@
      "sources": [
       "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
       "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "थार मरुस्थल — काँटेदार वन (Thar Thorn Forest)",
+     "category": "Geography",
+     "question": "भारत के उत्तर-पश्चिमी शुष्क क्षेत्र (थार मरुस्थल, वार्षिक वर्षा 70 सेमी से कम) में मुख्यतः किस प्रकार के वन पाए जाते हैं?",
+     "options": [
+      "(a) उष्णकटिबंधीय सदाबहार वन",
+      "(b) उष्णकटिबंधीय काँटेदार वन",
+      "(c) उष्णकटिबंधीय पर्णपाती वन",
+      "(d) शीतोष्ण शंकुधारी वन-झाड़ी"
+     ],
+     "answer": "(b) उष्णकटिबंधीय काँटेदार वन",
+     "solution": "थार और पश्चिमी शुष्क-अर्धशुष्क क्षेत्र में वर्षा 70 सेमी से कम होती है, इसलिए यहाँ उष्णकटिबंधीय काँटेदार वन एवं झाड़ियाँ (बबूल, कीकर, खेजड़ी) पाए जाते हैं।",
+     "expected": [
+      "खेजड़ी राजस्थान का राज्य वृक्ष है, जिसे कल्पवृक्ष भी कहते हैं।",
+      "सदाबहार वन 200 सेमी से अधिक वर्षा वाले क्षेत्रों में मिलते हैं।",
+      "पर्णपाती वन 70–200 सेमी वर्षा वाले क्षेत्रों में पाए जाते हैं।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M",
+      "https://www.youtube.com/watch?v=z_ldkMMRoBU"
+     ]
+    },
+    {
+     "topic": "कुल प्रजनन दर (Total Fertility Rate)",
+     "category": "Geography",
+     "question": "एक महिला अपने संपूर्ण प्रजनन काल (15–49 वर्ष) में औसतन जितने बच्चों को जन्म देती है, उस जनसांख्यिकीय संकेतक को क्या कहते हैं?",
+     "options": [
+      "(a) कुल प्रजनन दर",
+      "(b) शिशु मृत्यु दर",
+      "(c) मातृ मृत्यु अनुपात",
+      "(d) सामान्य प्रजनन दर"
+     ],
+     "answer": "(a) कुल प्रजनन दर",
+     "solution": "कुल प्रजनन दर (TFR) एक महिला द्वारा उसके पूरे प्रजनन जीवनकाल (15–49 वर्ष) में जन्म दिए जाने वाले बच्चों की औसत संख्या है।",
+     "expected": [
+      "प्रतिस्थापन स्तर प्रजनन दर लगभग 2.1 मानी जाती है।",
+      "शिशु मृत्यु दर प्रति 1000 जीवित जन्मों पर 1 वर्ष से कम आयु की मृत्यु है।",
+      "जनसंख्या घनत्व = कुल जनसंख्या ÷ कुल क्षेत्रफल।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=z_ldkMMRoBU"
      ]
     },
     {
@@ -5990,6 +6036,52 @@
       "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
       "https://www.youtube.com/watch?v=_L3hqc10COI",
       "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "विश्व मौसम विज्ञान दिवस 2026 — थीम (World Meteorological Day)",
+     "category": "Current Affairs",
+     "question": "वर्ष 2026 में 'Observing Today, Protecting Tomorrow' (आज का अवलोकन, कल की सुरक्षा) किस अंतरराष्ट्रीय दिवस की आधिकारिक थीम थी?",
+     "options": [
+      "(a) विश्व पर्यावरण संरक्षण दिवस",
+      "(b) विश्व मौसम विज्ञान दिवस",
+      "(c) विश्व जल संरक्षण दिवस",
+      "(d) विश्व ओज़ोन परत दिवस"
+     ],
+     "answer": "(b) विश्व मौसम विज्ञान दिवस",
+     "solution": "विश्व मौसम विज्ञान दिवस हर वर्ष 23 मार्च को मनाया जाता है; 2026 की थीम 'Observing Today, Protecting Tomorrow' थी।",
+     "expected": [
+      "विश्व मौसम विज्ञान संगठन (WMO) का मुख्यालय जेनेवा में है।",
+      "विश्व पर्यावरण दिवस 5 जून को मनाया जाता है।",
+      "विश्व जल दिवस 22 मार्च को मनाया जाता है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M",
+      "https://www.youtube.com/watch?v=z_ldkMMRoBU"
+     ]
+    },
+    {
+     "topic": "अंतरराष्ट्रीय महिला दिवस 2026 — UN थीम (Women's Day Theme)",
+     "category": "Current Affairs",
+     "question": "'Rights. Justice. Action. For ALL Women and Girls' वर्ष 2026 में किस दिवस की संयुक्त राष्ट्र (UN) थीम थी?",
+     "options": [
+      "(a) अंतरराष्ट्रीय बालिका दिवस",
+      "(b) अंतरराष्ट्रीय महिला दिवस",
+      "(c) विश्व मातृ स्वास्थ्य दिवस",
+      "(d) अंतरराष्ट्रीय परिवार दिवस"
+     ],
+     "answer": "(b) अंतरराष्ट्रीय महिला दिवस",
+     "solution": "अंतरराष्ट्रीय महिला दिवस हर वर्ष 8 मार्च को मनाया जाता है; 2026 की UN थीम 'Rights. Justice. Action. For ALL Women and Girls' थी।",
+     "expected": [
+      "अंतरराष्ट्रीय बालिका दिवस 11 अक्टूबर को मनाया जाता है।",
+      "राष्ट्रीय महिला दिवस 13 फरवरी को सरोजिनी नायडू के जन्मदिन पर मनाया जाता है।",
+      "UN Women का मुख्यालय न्यूयॉर्क में है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M",
+      "https://www.youtube.com/watch?v=z_ldkMMRoBU"
      ]
     }
    ]
