@@ -1,5 +1,5 @@
 {
- "updated": "28 December 2026, 9:31 PM IST",
+ "updated": "28 December 2026, 10:30 PM IST",
  "shifts": [
   {
    "date": "23 December 2026",
@@ -5116,7 +5116,7 @@
      "cls": "moderate"
     }
    ],
-   "analysis": "28 Dec Shift 2 GK: abhi 11 sawal verified (2+ independent source — Aman Prayas aur Study4U detailed videos) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (Harappa grid, Quwwat-ul-Islam), Polity Sixth Schedule, Geography Palkonda, Science power-current, Computer F1 help key, Static GK Anoushka Shankar sitar, CA 2025-26 awards/schemes (Sahitya Akademi Bengali, Mission Vatsalya, Winter Olympics Milan-Cortina, BAFTA Robert Aramayo).",
+   "analysis": "28 Dec Shift 2 GK: abhi 21 sawal verified (2+ independent source — Aman Prayas, Study4U aur Rana Analysis detailed videos) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (Harappa grid, Quwwat-ul-Islam, Iqta, 1857 Crown rule), Polity Sixth Schedule, Geography Palkonda-Bituminous coal, Science (power-current, bone tissue, crystalline lens, Tyndall), Computer F1 help key + versatile, Static GK Anoushka Shankar sitar + Satish Dhawan Kendra, CA 2025-26 awards/schemes (Sahitya Akademi Bengali, Mission Vatsalya, Winter Olympics, BAFTA, International Booker, Kerala Maritime Board).",
    "questions": [
     {
      "topic": "हड़प्पा नगर नियोजन — ग्रिड पैटर्न (Harappa Grid)",
@@ -5164,6 +5164,54 @@
      "sources": [
       "https://www.youtube.com/watch?v=w7AS-TxCVJU",
       "https://www.youtube.com/watch?v=25ZQsfASeaE"
+     ]
+    },
+    {
+     "topic": "इक्ता — दिल्ली सल्तनत भूमि अनुदान (Iqta)",
+     "category": "History",
+     "question": "दिल्ली सल्तनत में अधिकारियों और सेना नायकों को प्रशासन तथा वेतन के बदले दी जाने वाली भूमि-अनुदान व्यवस्था क्या कहलाती थी?",
+     "options": [
+      "(a) जागीर व्यवस्था",
+      "(b) इक्ता व्यवस्था",
+      "(c) मनसब व्यवस्था",
+      "(d) जमींदारी व्यवस्था"
+     ],
+     "answer": "(b) इक्ता व्यवस्था",
+     "solution": "सल्तनत काल में इक्ता भूमि का वह खंड था जो इक्तादार (मुक्ति) को प्रशासन चलाने और सेना रखने के बदले दिया जाता था; इससे होने वाली आय से वह अपना वेतन और सैनिक खर्च निकालता था।",
+     "expected": [
+      "इल्तुतमिश ने इक्ता व्यवस्था को संगठित रूप दिया था।",
+      "इक्ता धारक को मुक्ति या वली कहा जाता था।",
+      "अलाउद्दीन खिलजी ने इक्ता पर नियंत्रण कड़ा किया और नकद वेतन पर ज़ोर दिया।",
+      "मुगल काल की जागीर व्यवस्था इक्ता से मिलती-जुलती थी।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    },
+    {
+     "topic": "1857 के बाद ब्रिटिश क्राउन शासन (1857 Crown Rule)",
+     "category": "History",
+     "question": "1857 के विद्रोह के बाद भारत के शासन में सबसे बड़ा परिवर्तन क्या हुआ?",
+     "options": [
+      "(a) मुगल शासन की पुनः स्थापना हुई",
+      "(b) सत्ता ईस्ट इंडिया कंपनी से ब्रिटिश क्राउन को गई",
+      "(c) भारत को पूर्ण स्वतंत्रता मिल गई",
+      "(d) राजधानी कलकत्ता से दिल्ली स्थानांतरित हुई"
+     ],
+     "answer": "(b) सत्ता ईस्ट इंडिया कंपनी से ब्रिटिश क्राउन को गई",
+     "solution": "भारत सरकार अधिनियम 1858 के तहत ईस्ट इंडिया कंपनी का शासन समाप्त कर भारत का शासन सीधे ब्रिटिश क्राउन (महारानी विक्टोरिया) के अधीन कर दिया गया और गवर्नर-जनरल वायसराय कहलाने लगा।",
+     "expected": [
+      "लॉर्ड कैनिंग भारत के पहले वायसराय बने।",
+      "1858 की महारानी की घोषणा में धार्मिक स्वतंत्रता का आश्वासन दिया गया।",
+      "पील आयोग की सिफारिश पर सेना का पुनर्गठन हुआ।",
+      "1857 का विद्रोह मेरठ से 10 मई 1857 को शुरू हुआ था।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
      ]
     },
     {
@@ -5216,6 +5264,30 @@
      ]
     },
     {
+     "topic": "बिटुमिनस कोयला — भारत में सर्वाधिक (Bituminous Coal)",
+     "category": "Geography",
+     "question": "भारत में सबसे अधिक मात्रा में पाया जाने वाला कोयला कौन-सा है?",
+     "options": [
+      "(a) पीट कोयला",
+      "(b) लिग्नाइट कोयला",
+      "(c) बिटुमिनस कोयला",
+      "(d) एन्थ्रासाइट कोयला"
+     ],
+     "answer": "(c) बिटुमिनस कोयला",
+     "solution": "भारत के कोयला भंडार का सबसे बड़ा हिस्सा बिटुमिनस कोयला है, जो मुख्यतः गोंडवाना चट्टानों (झरिया, बोकारो, रानीगंज) में मिलता है। एन्थ्रासाइट सबसे उत्तम गुणवत्ता का है पर मात्रा बहुत कम है।",
+     "expected": [
+      "झरिया (झारखंड) भारत का सबसे बड़ा कोयला क्षेत्र है।",
+      "लिग्नाइट को भूरा कोयला कहते हैं, नेवेली (तमिलनाडु) प्रसिद्ध है।",
+      "कोयले की गुणवत्ता का क्रम: पीट < लिग्नाइट < बिटुमिनस < एन्थ्रासाइट।",
+      "भारत कोयला उत्पादन में विश्व में अग्रणी देशों में है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    },
+    {
      "topic": "शक्ति — 800 वाट, 200 वोल्ट धारा (Power Current)",
      "category": "Science",
      "question": "800 वाट, 200 वोल्ट अंकित किसी विद्युत उपकरण को 200 वोल्ट आपूर्ति से जोड़ने पर वह कितनी धारा लेगा?",
@@ -5237,6 +5309,78 @@
      "sources": [
       "https://www.youtube.com/watch?v=w7AS-TxCVJU",
       "https://www.youtube.com/watch?v=25ZQsfASeaE"
+     ]
+    },
+    {
+     "topic": "अस्थि ऊतक — कैल्शियम फॉस्फोरस भंडारण (Bone Tissue)",
+     "category": "Science",
+     "question": "कौन-सा संयोजी ऊतक कैल्शियम और फॉस्फोरस का भंडारण करता है?",
+     "options": [
+      "(a) उपास्थि ऊतक",
+      "(b) अस्थि ऊतक",
+      "(c) रक्त ऊतक",
+      "(d) वसा ऊतक"
+     ],
+     "answer": "(b) अस्थि ऊतक",
+     "solution": "अस्थि (हड्डी) एक कठोर संयोजी ऊतक है जिसकी आधार सामग्री में कैल्शियम फॉस्फेट जमा रहता है, इसलिए यह शरीर में कैल्शियम और फॉस्फोरस का मुख्य भंडार है।",
+     "expected": [
+      "अस्थि कोशिकाओं को ऑस्टियोसाइट कहते हैं।",
+      "उपास्थि (कार्टिलेज) में कैल्शियम लवण बहुत कम होते हैं।",
+      "वयस्क मनुष्य के शरीर में 206 हड्डियाँ होती हैं।",
+      "सबसे लंबी हड्डी फीमर (जांघ) और सबसे छोटी स्टेपीज़ (कान) है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    },
+    {
+     "topic": "क्रिस्टलीय लेंस — नेत्र फोकस समायोजन (Crystalline Lens)",
+     "category": "Science",
+     "question": "मानव नेत्र के क्रिस्टलीय लेंस का मुख्य कार्य क्या है?",
+     "options": [
+      "(a) प्रकाश को अवशोषित करके रंग पहचानना",
+      "(b) प्रकाश को रेटिना पर केंद्रित करके स्पष्ट प्रतिबिंब बनाना",
+      "(c) आँसू बनाकर नेत्र को नम रखना",
+      "(d) पुतली का आकार घटाना और बढ़ाना"
+     ],
+     "answer": "(b) प्रकाश को रेटिना पर केंद्रित करके स्पष्ट प्रतिबिंब बनाना",
+     "solution": "क्रिस्टलीय लेंस उत्तल लेंस की तरह काम करता है; सिलियरी पेशियाँ इसकी वक्रता बदलकर अलग-अलग दूरी की वस्तुओं का स्पष्ट प्रतिबिंब रेटिना पर बनाती हैं — यही समायोजन (accommodation) है।",
+     "expected": [
+      "रेटिना पर बना प्रतिबिंब वास्तविक, उल्टा और छोटा होता है।",
+      "निकट दृष्टि दोष में अवतल लेंस और दूर दृष्टि दोष में उत्तल लेंस लगता है।",
+      "पुतली का आकार आइरिस नियंत्रित करता है।",
+      "शंकु कोशिकाएँ रंग और शलाका कोशिकाएँ मंद प्रकाश पहचानती हैं।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    },
+    {
+     "topic": "टिंडल प्रभाव — कोलॉइडी विलयन (Tyndall Effect)",
+     "category": "Science",
+     "question": "कोलॉइडी विलयन से प्रकाश गुजरने पर उसका मार्ग दिखाई देना किस प्रभाव के कारण होता है?",
+     "options": [
+      "(a) रामन प्रभाव",
+      "(b) टिंडल प्रभाव",
+      "(c) डॉप्लर प्रभाव",
+      "(d) फोटोइलेक्ट्रिक प्रभाव"
+     ],
+     "answer": "(b) टिंडल प्रभाव",
+     "solution": "कोलॉइड के कण प्रकाश को प्रकीर्णित (scatter) कर देते हैं, जिससे प्रकाश का मार्ग दिखाई देने लगता है — यही टिंडल प्रभाव है। सच्चे विलयन में कण बहुत छोटे होने से यह नहीं दिखता।",
+     "expected": [
+      "धुंध में गाड़ी की हेडलाइट की किरण दिखना टिंडल प्रभाव है।",
+      "आकाश का नीला रंग प्रकाश के प्रकीर्णन से होता है।",
+      "कोलॉइड के कणों का आकार 1–1000 नैनोमीटर होता है।",
+      "ब्राउनियन गति कोलॉइडी कणों की अनियमित गति है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
      ]
     },
     {
@@ -5265,6 +5409,30 @@
      ]
     },
     {
+     "topic": "वर्सेटाइल — कंप्यूटर की बहुमुखी क्षमता (Versatile)",
+     "category": "Computer",
+     "question": "कंप्यूटर के संदर्भ में 'वर्सेटाइल' (बहुमुखी) का अर्थ क्या है?",
+     "options": [
+      "(a) केवल गणना के कार्य करना",
+      "(b) अनेक प्रकार के कार्य समान दक्षता से करना",
+      "(c) बिना बिजली के कार्य करना",
+      "(d) केवल खेल खेलने के काम आना"
+     ],
+     "answer": "(b) अनेक प्रकार के कार्य समान दक्षता से करना",
+     "solution": "वर्सेटाइल का अर्थ है कि कंप्यूटर एक ही मशीन से गणना, लेखन, चित्र, संगीत, संचार जैसे अनेक प्रकार के कार्य समान सटीकता और दक्षता से कर सकता है।",
+     "expected": [
+      "कंप्यूटर की मुख्य विशेषताएँ: गति, सटीकता, भंडारण, बहुमुखी क्षमता।",
+      "कंप्यूटर थकान और ऊब महसूस नहीं करता — यह परिश्रमशीलता (diligence) है।",
+      "GIGO का अर्थ है Garbage In, Garbage Out।",
+      "कंप्यूटर स्वयं निर्णय नहीं लेता, निर्देशों पर चलता है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    },
+    {
      "topic": "अनुष्का शंकर — सितार (Anoushka Shankar)",
      "category": "Static GK",
      "question": "प्रसिद्ध संगीतकार अनुष्का शंकर निम्नलिखित में से किस वाद्य यंत्र से संबंधित हैं?",
@@ -5286,6 +5454,30 @@
      "sources": [
       "https://www.youtube.com/watch?v=w7AS-TxCVJU",
       "https://www.youtube.com/watch?v=25ZQsfASeaE"
+     ]
+    },
+    {
+     "topic": "सतीश धवन अंतरिक्ष केंद्र — श्रीहरिकोटा (Satish Dhawan Space Centre)",
+     "category": "Static GK",
+     "question": "सतीश धवन अंतरिक्ष केंद्र कहाँ स्थित है?",
+     "options": [
+      "(a) तिरुवनंतपुरम, केरल",
+      "(b) श्रीहरिकोटा, आंध्र प्रदेश",
+      "(c) बेंगलुरु, कर्नाटक",
+      "(d) हैदराबाद, तेलंगाना"
+     ],
+     "answer": "(b) श्रीहरिकोटा, आंध्र प्रदेश",
+     "solution": "सतीश धवन अंतरिक्ष केंद्र (SDSC) आंध्र प्रदेश के श्रीहरिकोटा द्वीप पर है; यह ISRO का मुख्य प्रक्षेपण केंद्र है, जहाँ से PSLV और GSLV रॉकेट छोड़े जाते हैं।",
+     "expected": [
+      "ISRO का मुख्यालय बेंगलुरु में है।",
+      "विक्रम साराभाई अंतरिक्ष केंद्र तिरुवनंतपुरम में है।",
+      "श्रीहरिकोटा का नाम पूर्व ISRO अध्यक्ष सतीश धवन के नाम पर रखा गया।",
+      "भारत का पहला उपग्रह आर्यभट्ट 1975 में छोड़ा गया था।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
      ]
     },
     {
@@ -5382,6 +5574,422 @@
      "sources": [
       "https://www.youtube.com/watch?v=w7AS-TxCVJU",
       "https://www.youtube.com/watch?v=25ZQsfASeaE"
+     ]
+    },
+    {
+     "topic": "केरल मैरिटाइम बोर्ड भंग — जुलाई 2026 (Kerala Maritime Board)",
+     "category": "Current Affairs",
+     "question": "जुलाई 2026 में केरल मैरिटाइम बोर्ड को भंग करने का मुख्य कारण क्या बताया गया?",
+     "options": [
+      "(a) नए बंदरगाह का निर्माण पूरा होना",
+      "(b) प्रशासनिक लापरवाही और गंभीर वित्तीय अनियमितताएँ",
+      "(c) केंद्र सरकार का नया कानून लागू होना",
+      "(d) बोर्ड के कर्मचारियों की हड़ताल होना"
+     ],
+     "answer": "(b) प्रशासनिक लापरवाही और गंभीर वित्तीय अनियमितताएँ",
+     "solution": "बोर्ड पर प्रशासनिक लापरवाही, गंभीर वित्तीय अनियमितताओं और वैधानिक दायित्व पूरे न करने के आरोप लगे, जिसके बाद जुलाई 2026 में उसे भंग कर दिया गया।",
+     "expected": [
+      "केरल का सबसे बड़ा बंदरगाह कोच्चि है।",
+      "विझिनजम अंतरराष्ट्रीय बंदरगाह तिरुवनंतपुरम के पास है।",
+      "भारत में 13 प्रमुख (major) बंदरगाह हैं।",
+      "मुंबई बंदरगाह भारत का सबसे बड़ा प्राकृतिक बंदरगाह है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=25ZQsfASeaE",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    },
+    {
+     "topic": "अंतरराष्ट्रीय बुकर पुरस्कार 2026 — ताइवान ट्रैवलॉग (International Booker 2026)",
+     "category": "Current Affairs",
+     "question": "अंतरराष्ट्रीय बुकर पुरस्कार 2026 किस पुस्तक ने जीता?",
+     "options": [
+      "(a) द वैक्स चाइल्ड",
+      "(b) ताइवान ट्रैवलॉग",
+      "(c) द विच",
+      "(d) हार्ट लैंप"
+     ],
+     "answer": "(b) ताइवान ट्रैवलॉग",
+     "solution": "ताइवान की लेखिका यांग शुआंग-ज़ी की पुस्तक 'ताइवान ट्रैवलॉग' ने अंतरराष्ट्रीय बुकर पुरस्कार 2026 जीता; यह मंदारिन से अनुवादित पहली विजेता पुस्तक बनी।",
+     "expected": [
+      "अंतरराष्ट्रीय बुकर अनुवादित कथा साहित्य के लिए दिया जाता है।",
+      "2025 में बानू मुश्ताक की 'हार्ट लैंप' ने यह पुरस्कार जीता था।",
+      "गीताांजलि श्री की 'रेत समाधि' (Tomb of Sand) 2022 की विजेता थी।",
+      "पुरस्कार राशि लेखक और अनुवादक में बराबर बँटती है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=w7AS-TxCVJU",
+      "https://www.youtube.com/watch?v=RUGZcCnB6bA"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "28 December 2026",
+   "shift": "Shift 3",
+   "section": "GK / General Awareness",
+   "levels": [
+    {
+     "name": "Maths",
+     "level": "Report pending",
+     "cls": "moderate"
+    },
+    {
+     "name": "Reasoning",
+     "level": "Report pending",
+     "cls": "moderate"
+    },
+    {
+     "name": "GS / GK",
+     "level": "Easy–Moderate",
+     "cls": "moderate"
+    }
+   ],
+   "analysis": "28 Dec Shift 3 GK: abhi 14 sawal verified (2+ independent source — NCERT for Govt Exam, Aman Prayas aur Rana Analysis detailed videos) live hain, baaki sawal verify hote hi judte rahenge. Pattern: History (Krishnadevaraya, Bismil-HRA, Doctrine of Lapse), Polity Article 243S, Geography black soil, Science (refraction, resistance, litmus, ethanol), Computer PowerPoint + Enter key, Static GK Rouf dance, CA World Government Summit Dubai + World Circular Economy Forum Gandhinagar.",
+   "questions": [
+    {
+     "topic": "कृष्णदेवराय — तुलुव वंश (Krishnadevaraya)",
+     "category": "History",
+     "question": "तुलुव वंश के किस शासक के शासनकाल में विजयनगर साम्राज्य का सर्वाधिक विस्तार हुआ?",
+     "options": [
+      "(a) देवराय द्वितीय",
+      "(b) कृष्णदेवराय",
+      "(c) हरिहर प्रथम",
+      "(d) अच्युतदेवराय"
+     ],
+     "answer": "(b) कृष्णदेवराय",
+     "solution": "कृष्णदेवराय (1509–1529) तुलुव वंश के सबसे महान शासक थे; उनके समय विजयनगर साम्राज्य अपने चरम विस्तार पर था और दरबार में अष्ट दिग्गज कवि रहते थे।",
+     "expected": [
+      "कृष्णदेवराय ने 'आमुक्तमाल्यद' तेलुगु ग्रंथ लिखा।",
+      "विजयनगर की स्थापना 1336 में हरिहर और बुक्का ने की थी।",
+      "तालीकोटा का युद्ध 1565 में हुआ, जिससे विजयनगर पतन की ओर गया।",
+      "हम्पी विजयनगर साम्राज्य की राजधानी थी।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "राम प्रसाद बिस्मिल — हिंदुस्तान रिपब्लिकन एसोसिएशन (Bismil HRA)",
+     "category": "History",
+     "question": "राम प्रसाद बिस्मिल किस क्रांतिकारी संगठन के सह-संस्थापक थे?",
+     "options": [
+      "(a) गदर पार्टी (अमेरिका)",
+      "(b) हिंदुस्तान रिपब्लिकन एसोसिएशन",
+      "(c) अभिनव भारत सोसाइटी (पुणे)",
+      "(d) अनुशीलन समिति (बंगाल)"
+     ],
+     "answer": "(b) हिंदुस्तान रिपब्लिकन एसोसिएशन",
+     "solution": "राम प्रसाद बिस्मिल ने अक्टूबर 1924 में कानपुर में हिंदुस्तान रिपब्लिकन एसोसिएशन (HRA) की स्थापना में प्रमुख भूमिका निभाई; बाद में भगत सिंह आदि ने इसे HSRA बनाया।",
+     "expected": [
+      "काकोरी कांड 9 अगस्त 1925 को हुआ था।",
+      "बिस्मिल को 19 दिसंबर 1927 को गोरखपुर जेल में फाँसी दी गई।",
+      "'सरफ़रोशी की तमन्ना' बिस्मिल की प्रसिद्ध रचना है।",
+      "चंद्रशेखर आज़ाद HSRA के प्रमुख नेता थे।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "डॉक्ट्रिन ऑफ लैप्स — लॉर्ड डलहौजी (Doctrine of Lapse)",
+     "category": "History",
+     "question": "डॉक्ट्रिन ऑफ लैप्स (व्यपगत सिद्धांत) किस ब्रिटिश गवर्नर-जनरल द्वारा लागू किया गया था?",
+     "options": [
+      "(a) लॉर्ड कैनिंग",
+      "(b) लॉर्ड डलहौजी",
+      "(c) लॉर्ड वेलेजली",
+      "(d) लॉर्ड कर्ज़न"
+     ],
+     "answer": "(b) लॉर्ड डलहौजी",
+     "solution": "लॉर्ड डलहौजी ने व्यपगत सिद्धांत के तहत सतारा, झाँसी, नागपुर जैसे राज्यों को ब्रिटिश साम्राज्य में मिलाया — नियम था कि निःसंतान राजा का दत्तक पुत्र उत्तराधिकारी नहीं माना जाएगा।",
+     "expected": [
+      "झाँसी का विलय 1854 में हुआ था।",
+      "डलहौजी ने भारत में रेलवे और टेलीग्राफ की शुरुआत की।",
+      "सहायक संधि (Subsidiary Alliance) लॉर्ड वेलेजली की नीति थी।",
+      "1857 के बाद व्यपगत सिद्धांत समाप्त कर दिया गया।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "अनुच्छेद 243S — वार्ड समितियाँ (Article 243S)",
+     "category": "Polity",
+     "question": "भारतीय संविधान का अनुच्छेद 243S किस प्रावधान से संबंधित है?",
+     "options": [
+      "(a) पंचायतों में आरक्षण का प्रावधान",
+      "(b) नगरपालिकाओं में वार्ड समितियों का गठन",
+      "(c) राज्य वित्त आयोग का गठन",
+      "(d) नगरपालिका कर लगाने की शक्ति"
+     ],
+     "answer": "(b) नगरपालिकाओं में वार्ड समितियों का गठन",
+     "solution": "अनुच्छेद 243S के तहत तीन लाख या अधिक जनसंख्या वाली नगरपालिकाओं में एक या अधिक वार्डों के लिए वार्ड समितियों के गठन और संरचना का प्रावधान है।",
+     "expected": [
+      "74वाँ संशोधन (1992) नगरपालिकाओं से संबंधित है।",
+      "73वाँ संशोधन पंचायती राज से संबंधित है।",
+      "अनुच्छेद 243Q नगरपालिकाओं के गठन का प्रावधान करता है।",
+      "12वीं अनुसूची में नगरपालिकाओं के 18 विषय हैं।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "काली मिट्टी — दक्कन पठार (Black Soil)",
+     "category": "Geography",
+     "question": "दक्कन के पठार में मुख्य रूप से कौन-सी मिट्टी पाई जाती है?",
+     "options": [
+      "(a) लाल मिट्टी",
+      "(b) काली मिट्टी",
+      "(c) जलोढ़ मिट्टी",
+      "(d) लैटेराइट मिट्टी"
+     ],
+     "answer": "(b) काली मिट्टी",
+     "solution": "दक्कन पठार की काली मिट्टी बेसाल्ट चट्टानों के अपक्षय से बनी है; यह कपास की खेती के लिए उत्तम है, इसलिए इसे 'कपास मिट्टी' या रेगुर भी कहते हैं।",
+     "expected": [
+      "काली मिट्टी में नमी धारण करने की क्षमता अधिक होती है।",
+      "जलोढ़ मिट्टी गंगा के मैदान में सबसे अधिक पाई जाती है।",
+      "लाल मिट्टी में लोहे के ऑक्साइड के कारण लाल रंग होता है।",
+      "लैटेराइट मिट्टी अधिक वर्षा वाले क्षेत्रों में बनती है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "अपवर्तन का पहला नियम (Refraction Law)",
+     "category": "Science",
+     "question": "प्रकाश के अपवर्तन के पहले नियम के अनुसार आपतित किरण, अपवर्तित किरण और अभिलंब कहाँ स्थित होते हैं?",
+     "options": [
+      "(a) तीन अलग-अलग तलों में",
+      "(b) एक ही तल में",
+      "(c) परस्पर लंबवत तलों में",
+      "(d) केवल क्षैतिज तल में"
+     ],
+     "answer": "(b) एक ही तल में",
+     "solution": "अपवर्तन के पहले नियम के अनुसार आपतित किरण, अपवर्तित किरण और आपतन बिंदु पर खींचा गया अभिलंब — तीनों एक ही तल में स्थित होते हैं।",
+     "expected": [
+      "दूसरा नियम स्नेल का नियम है: sin i / sin r = स्थिरांक।",
+      "सघन माध्यम में जाने पर प्रकाश अभिलंब की ओर झुकता है।",
+      "पानी में डूबी छड़ टेढ़ी दिखना अपवर्तन का उदाहरण है।",
+      "निर्वात में प्रकाश की चाल 3×10⁸ मीटर/सेकंड होती है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI"
+     ]
+    },
+    {
+     "topic": "विद्युत प्रतिरोध — 1000 वाट, 250 वोल्ट (Resistance)",
+     "category": "Science",
+     "question": "250 वोल्ट, 1000 वाट अंकित विद्युत उपकरण का प्रतिरोध कितना होगा?",
+     "options": [
+      "(a) 25 ओम",
+      "(b) 62.5 ओम",
+      "(c) 250 ओम",
+      "(d) 4 ओम"
+     ],
+     "answer": "(b) 62.5 ओम",
+     "solution": "शक्ति P = V²/R, इसलिए R = V²/P = (250)²/1000 = 62500/1000 = 62.5 ओम।",
+     "expected": [
+      "धारा I = P/V = 1000/250 = 4 एम्पीयर होगी।",
+      "ओम का नियम: V = IR होता है।",
+      "प्रतिरोध का मात्रक ओम (Ω) है।",
+      "शक्ति का मात्रक वाट और ऊर्जा का मात्रक जूल है।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "लिटमस पेपर — अम्ल क्षार पहचान (Litmus)",
+     "category": "Science",
+     "question": "लिटमस पेपर मुख्य रूप से किसकी पहचान के लिए उपयोग होता है?",
+     "options": [
+      "(a) विलयन का तापमान मापने के लिए",
+      "(b) विलयन अम्लीय है या क्षारीय, यह जानने के लिए",
+      "(c) विलयन का घनत्व मापने के लिए",
+      "(d) विलयन में लवण की मात्रा जानने के लिए"
+     ],
+     "answer": "(b) विलयन अम्लीय है या क्षारीय, यह जानने के लिए",
+     "solution": "लिटमस एक प्राकृतिक सूचक है — अम्ल में नीला लिटमस लाल और क्षार में लाल लिटमस नीला हो जाता है, इससे विलयन की अम्लीय/क्षारीय प्रकृति पता चलती है।",
+     "expected": [
+      "लिटमस लाइकेन नामक पौधे से प्राप्त होता है।",
+      "pH मान 7 से कम अम्लीय और 7 से अधिक क्षारीय होता है।",
+      "हल्दी भी एक प्राकृतिक सूचक है।",
+      "मिथाइल ऑरेंज अम्ल में लाल और क्षार में पीला होता है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI"
+     ]
+    },
+    {
+     "topic": "एथेनॉल + सोडियम बाइकार्बोनेट (Ethanol NaHCO3)",
+     "category": "Science",
+     "question": "एथेनॉल में सोडियम बाइकार्बोनेट मिलाने पर क्या होता है?",
+     "options": [
+      "(a) तेज़ बुदबुदाहट के साथ गैस निकलती है",
+      "(b) कोई अभिक्रिया नहीं होती",
+      "(c) विलयन का रंग लाल हो जाता है",
+      "(d) सफेद अवक्षेप बन जाता है"
+     ],
+     "answer": "(b) कोई अभिक्रिया नहीं होती",
+     "solution": "एथेनॉल एक दुर्बल अम्लीय प्रकृति का यौगिक है, यह सोडियम बाइकार्बोनेट से अभिक्रिया नहीं करता; जबकि एथेनोइक अम्ल (सिरका) इससे CO₂ गैस निकालता है।",
+     "expected": [
+      "एथेनोइक अम्ल + NaHCO₃ → CO₂ गैस बुदबुदाहट के साथ निकलती है।",
+      "एथेनॉल का सूत्र C₂H₅OH है।",
+      "सोडियम धातु से एथेनॉल हाइड्रोजन गैस निकालता है।",
+      "एथेनॉल का उपयोग ईंधन और विलायक के रूप में होता है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "MS PowerPoint — प्रेजेंटेशन सॉफ्टवेयर (PowerPoint)",
+     "category": "Computer",
+     "question": "स्लाइड-शो या प्रेजेंटेशन तैयार करने के लिए मुख्य रूप से किस एप्लीकेशन सॉफ्टवेयर का उपयोग होता है?",
+     "options": [
+      "(a) MS Word",
+      "(b) MS Excel",
+      "(c) MS PowerPoint",
+      "(d) MS Access"
+     ],
+     "answer": "(c) MS PowerPoint",
+     "solution": "MS PowerPoint माइक्रोसॉफ्ट ऑफिस का प्रेजेंटेशन सॉफ्टवेयर है, जिसमें स्लाइड बनाकर टेक्स्ट, चित्र और एनीमेशन के साथ प्रस्तुति तैयार की जाती है।",
+     "expected": [
+      "MS Word दस्तावेज़ और MS Excel स्प्रेडशीट के लिए है।",
+      "PowerPoint फ़ाइल का एक्सटेंशन .pptx होता है।",
+      "F5 कुंजी से स्लाइड शो शुरू होता है।",
+      "MS Access डेटाबेस प्रबंधन के लिए उपयोग होता है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "Enter कुंजी — कमांड निष्पादन (Enter Key)",
+     "category": "Computer",
+     "question": "कंप्यूटर में किसी कमांड या निर्देश को निष्पादित करने के लिए सामान्यतः कौन-सी कुंजी उपयोग होती है?",
+     "options": [
+      "(a) Shift कुंजी",
+      "(b) Enter कुंजी",
+      "(c) Escape कुंजी",
+      "(d) Delete कुंजी"
+     ],
+     "answer": "(b) Enter कुंजी",
+     "solution": "Enter कुंजी दबाने से कमांड निष्पादित होता है, नई पंक्ति शुरू होती है या चयन की पुष्टि होती है।",
+     "expected": [
+      "F1 कुंजी Help के लिए उपयोग होती है।",
+      "Escape (Esc) कुंजी चल रहे कार्य को रद्द करती है।",
+      "Ctrl+C कॉपी और Ctrl+V पेस्ट के लिए है।",
+      "Alt+Tab खुली विंडो के बीच स्विच करता है।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "रौफ नृत्य — फेरन पोशाक (Rouf Dance)",
+     "category": "Static GK",
+     "question": "जम्मू-कश्मीर के लोक नृत्य रौफ के दौरान महिलाएँ कौन-सी पारंपरिक पोशाक पहनती हैं?",
+     "options": [
+      "(a) घाघरा-चोली",
+      "(b) फेरन",
+      "(c) साड़ी",
+      "(d) सलवार-कमीज़"
+     ],
+     "answer": "(b) फेरन",
+     "solution": "रौफ जम्मू-कश्मीर का प्रसिद्ध लोक नृत्य है, जिसे महिलाएँ पारंपरिक ढीली पोशाक फेरन पहनकर समूह में करती हैं।",
+     "expected": [
+      "भांगड़ा पंजाब और गरबा गुजरात का लोक नृत्य है।",
+      "बिहू असम का प्रमुख लोक नृत्य है।",
+      "कथकली केरल का शास्त्रीय नृत्य है।",
+      "भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "वर्ल्ड गवर्नमेंट समिट 2026 — दुबई (World Government Summit)",
+     "category": "Current Affairs",
+     "question": "वर्ल्ड गवर्नमेंट समिट 2026 कहाँ आयोजित हुआ?",
+     "options": [
+      "(a) रियाद, सऊदी अरब",
+      "(b) दुबई, UAE",
+      "(c) दोहा, कतर",
+      "(d) अबू धाबी, UAE"
+     ],
+     "answer": "(b) दुबई, UAE",
+     "solution": "वर्ल्ड गवर्नमेंट समिट 2026 दुबई, संयुक्त अरब अमीरात में आयोजित हुआ, जिसमें विश्व भर के शासनाध्यक्ष और नीति-निर्माता शामिल हुए।",
+     "expected": [
+      "UAE की राजधानी अबू धाबी है।",
+      "COP28 जलवायु सम्मेलन भी दुबई में हुआ था।",
+      "G20 शिखर सम्मेलन 2023 नई दिल्ली में हुआ था।",
+      "वर्ल्ड इकोनॉमिक फोरम दावोस (स्विट्ज़रलैंड) में होता है।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
+     ]
+    },
+    {
+     "topic": "वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026 — थीम (WCEF 2026)",
+     "category": "Current Affairs",
+     "question": "गांधीनगर (गुजरात) में आयोजित वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026 की थीम क्या थी?",
+     "options": [
+      "(a) Circular Economy for Green Growth",
+      "(b) Circular Economy: Transition for People and Prosperity",
+      "(c) Waste to Wealth for Sustainable Future",
+      "(d) Green Economy: Path to Net Zero Future"
+     ],
+     "answer": "(b) Circular Economy: Transition for People and Prosperity",
+     "solution": "वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026 गांधीनगर में 'Circular Economy: Transition for People and Prosperity' थीम के साथ आयोजित हुआ; यह दक्षिण एशिया में पहली बार हुआ।",
+     "expected": [
+      "सर्कुलर इकोनॉमी में वस्तुओं का पुनः उपयोग और पुनर्चक्रण बढ़ाया जाता है।",
+      "गांधीनगर गुजरात की राजधानी है।",
+      "WCEF की शुरुआत फिनलैंड की संस्था Sitra ने की थी।",
+      "भारत का लक्ष्य 2070 तक नेट ज़ीरो उत्सर्जन है।"
+     ],
+     "verify": 3,
+     "sources": [
+      "https://www.youtube.com/watch?v=AoJVTvkr2eQ",
+      "https://www.youtube.com/watch?v=_L3hqc10COI",
+      "https://www.youtube.com/watch?v=3MK0d_EAJ6M"
      ]
     }
    ]
