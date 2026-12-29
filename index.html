@@ -438,7 +438,7 @@ function shiftPage(date,shift,noPush){sessionStorage.setItem('rrView',JSON.strin
   .concat(newCount(sh)?[{name:'__new',hi:'🆕 New',color:'#dc2626',n:newCount(sh)}]:[])
   .concat([{name:'__unseen',hi:'👁 Unseen',color:'#7c3aed',n:unseenCount(sh)}])
   .concat(hardCount(sh)?[{name:'__hard',hi:'🔥 Hard',color:'#991b1b',n:hardCount(sh)}]:[])
-  .concat(realCount(sh)?[{name:'__real',hi:'✅ Real (pakke)',color:'#047857',n:realCount(sh)}]:[])
+  .concat(realCount(sh)?[{name:'__real',hi:'✅ Real 3+ (pakke)',color:'#047857',n:realCount(sh)}]:[])
   .concat(CATS.filter(c=>counts[c.name]).map(c=>({name:c.name,hi:c.hi,color:c.color,n:counts[c.name]})));
   document.getElementById('app').innerHTML=`<button class="back" onclick="examPage()">← Shifts</button>
   <div class="shift-hero">
