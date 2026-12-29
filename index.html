@@ -262,9 +262,12 @@ body:not(.light) .qcard{background:linear-gradient(160deg,#171c3a,#10142c);borde
 .q-topic{font-size:14px;font-weight:800;padding:5px 13px;border-radius:999px;background:var(--catbg,#eff6ff);color:var(--cat,#1d4ed8)}
 .q-verify{margin-left:auto;font-size:12.5px;font-weight:900;color:#047857;background:#d1fae5;padding:4px 11px;border-radius:999px;white-space:nowrap}
 .q-verify.low{color:#92400e;background:#fef3c7}
+.q-unseen-badge{font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(120deg,#7c3aed,#2563eb);padding:4px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 14px rgba(124,58,237,.35);transition:opacity .4s}
+.q-hard-badge{font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(120deg,#991b1b,#ea580c);padding:4px 11px;border-radius:999px;white-space:nowrap}
 .q-new{font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(120deg,#dc2626,#f97316);padding:4px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 14px rgba(220,38,38,.35);transition:opacity .4s}
 .qcard.unseen{border-color:#fca5a5;box-shadow:0 12px 30px rgba(220,38,38,.14)}
 body:not(.light) .qcard.unseen{border-color:rgba(248,113,113,.55)}
+.unseen-pill{display:inline-block;margin-top:8px;margin-left:6px;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(120deg,#7c3aed,#2563eb);padding:4px 12px;border-radius:999px}
 .new-pill{display:inline-block;margin-top:8px;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(120deg,#dc2626,#f97316);padding:4px 12px;border-radius:999px}
 .seen-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px}
 .seen-row .hint{font-size:13.5px;font-weight:700;color:#64748b}
@@ -366,11 +369,17 @@ let _seen=new Set();try{_seen=new Set(JSON.parse(localStorage.getItem('rrSeenV1'
 function qid(sh,q){const s=sh.date+'|'+sh.shift+'|'+(q.topic||'')+'|'+(q.question||'');let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))>>>0;return 'q'+x.toString(36)+'_'+s.length}
 function isSeen(sh,q){return _seen.has(qid(sh,q))}
 function unseenCount(sh){return sh.questions.filter(q=>!isSeen(sh,q)).length}
+function isNewQ(q){if(!q.added)return false;const t=Date.parse(q.added);if(isNaN(t))return false;const age=Date.now()-t;return age>=-3600000&&age<24*3600000}
+function newCount(sh){return sh.questions.filter(isNewQ).length}
+function isHardQ(q){return q.hard===true}
+function hardCount(sh){return sh.questions.filter(isHardQ).length}
+function isRealQ(q){return (q.verify||2)>=3||(q.sources||[]).some(s=>String(s).includes('Candidate confirmation'))}
+function realCount(sh){return sh.questions.filter(isRealQ).length}
 let _seenSaveT=null;
 function saveSeen(){clearTimeout(_seenSaveT);_seenSaveT=setTimeout(()=>{try{localStorage.setItem('rrSeenV1',JSON.stringify([..._seen]))}catch(e){}},250)}
 function refreshUnseenUI(){const sh=window._sh;if(!sh)return;const n=unseenCount(sh);const c=document.getElementById('unseenCnt');if(c)c.textContent='('+n+')';const hs=document.getElementById('heroUnseen');if(hs)hs.textContent=n}
-function markSeenId(id,card){if(!_seen.has(id)){_seen.add(id);saveSeen()}if(card){card.classList.remove('unseen');const b=card.querySelector('.q-new');if(b){b.style.opacity='0';setTimeout(()=>b.remove(),420)}}refreshUnseenUI()}
-function markAllShiftsSeen(){if(!DATA)return;DATA.shifts.forEach(sh=>sh.questions.forEach(q=>_seen.add(qid(sh,q))));saveSeen();closeDrawer();var v={};try{v=JSON.parse(sessionStorage.getItem('rrView')||'{}')}catch(e){}if(v.p==='shift'&&v.date)shiftPage(v.date,v.shift,true);else if(v.p==='exam')examPage(true);else home(true);_toast('✓ Sab shifts ke sawal seen mark ho gaye — ab sirf naye par NEW dikhega')}
+function markSeenId(id,card){if(!_seen.has(id)){_seen.add(id);saveSeen()}if(card){card.classList.remove('unseen');const b=card.querySelector('.q-unseen-badge');if(b){b.style.opacity='0';setTimeout(()=>b.remove(),420)}}refreshUnseenUI()}
+function markAllShiftsSeen(){if(!DATA)return;DATA.shifts.forEach(sh=>sh.questions.forEach(q=>_seen.add(qid(sh,q))));saveSeen();closeDrawer();var v={};try{v=JSON.parse(sessionStorage.getItem('rrView')||'{}')}catch(e){}if(v.p==='shift'&&v.date)shiftPage(v.date,v.shift,true);else if(v.p==='exam')examPage(true);else home(true);_toast('✓ Sab shifts ke sawal seen mark ho gaye — NEW badge sirf pichhle 24 ghante me add hue sawalo par dikhega')}
 function markAllSeen(){const sh=window._sh;if(!sh)return;sh.questions.forEach(q=>_seen.add(qid(sh,q)));saveSeen();if(window._cat==='__unseen')window._cat='All';shiftPage(sh.date,sh.shift,true);_toast('✓ Sab sawal seen mark ho gaye')}
 let _seenObs=null;
 function watchSeenCards(){if(_seenObs)_seenObs.disconnect();if(!('IntersectionObserver' in window))return;
@@ -403,7 +412,7 @@ function examPage(noPush){sessionStorage.setItem('rrView',JSON.stringify({p:'exa
     const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
     const live=s.live&&found;
     return `<div class="shift-card ${live?'clickable':''}" ${live?`onclick="shiftPage('${s.date}','${s.shift}')"`:''}>
-      <div><h3>${s.date} — ${s.shift}</h3><p>${live?'GK / General Awareness • '+found.questions.length+' verified topics':'Exam ke baad sawal update honge'}</p>${live&&unseenCount(found)?'<span class="new-pill">🆕 '+unseenCount(found)+' NEW — nahi dekhe</span>':''}${live&&found.levels?'<div class="levels">'+found.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}</div>
+      <div><h3>${s.date} — ${s.shift}</h3><p>${live?'GK / General Awareness • '+found.questions.length+' verified topics':'Exam ke baad sawal update honge'}</p>${live&&newCount(found)?'<span class="new-pill">🆕 '+newCount(found)+' NEW</span>':''}${live&&unseenCount(found)?'<span class="unseen-pill">👁 '+unseenCount(found)+' Unseen</span>':''}${live&&found.levels?'<div class="levels">'+found.levels.map(l=>`<span class="lvl ${l.cls}">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}</div>
       ${live?`<div style="display:flex;gap:8px;flex-wrap:nowrap;flex-shrink:0"><button class="back" style="margin:0" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}')">All Questions</button><button class="test-btn" onclick="event.stopPropagation();shiftPage('${s.date}','${s.shift}');startTest()">Attempt Test</button></div>`:'<span class="badge soon">Coming Soon</span>'}</div>`;
   }).join('');
   window.scrollTo(0,0);
@@ -425,7 +434,12 @@ function shiftPage(date,shift,noPush){sessionStorage.setItem('rrView',JSON.strin
   const exp=sh.questions.reduce((n,q)=>n+q.expected.length,0);
   const ver=sh.questions.filter(q=>(q.verify||2)>=2).length;
   const counts={};sh.questions.forEach(q=>{const c=catOf(q).name;counts[c]=(counts[c]||0)+1});
-  const chips=[{name:'All',hi:'सभी',color:'#1e3a8a',n:sh.questions.length},{name:'__unseen',hi:'🆕 Unseen',color:'#dc2626',n:unseenCount(sh)}].concat(CATS.filter(c=>counts[c.name]).map(c=>({name:c.name,hi:c.hi,color:c.color,n:counts[c.name]})));
+  const chips=[{name:'All',hi:'सभी',color:'#1e3a8a',n:sh.questions.length}]
+  .concat(newCount(sh)?[{name:'__new',hi:'🆕 New',color:'#dc2626',n:newCount(sh)}]:[])
+  .concat([{name:'__unseen',hi:'👁 Unseen',color:'#7c3aed',n:unseenCount(sh)}])
+  .concat(hardCount(sh)?[{name:'__hard',hi:'🔥 Hard',color:'#991b1b',n:hardCount(sh)}]:[])
+  .concat(realCount(sh)?[{name:'__real',hi:'✅ Real (pakke)',color:'#047857',n:realCount(sh)}]:[])
+  .concat(CATS.filter(c=>counts[c.name]).map(c=>({name:c.name,hi:c.hi,color:c.color,n:counts[c.name]})));
   document.getElementById('app').innerHTML=`<button class="back" onclick="examPage()">← Shifts</button>
   <div class="shift-hero">
     <div class="sh-date">📅 ${date}</div>
@@ -435,7 +449,7 @@ function shiftPage(date,shift,noPush){sessionStorage.setItem('rrView',JSON.strin
       <div class="sh-stat"><b>${sh.questions.length}</b><span>Actual GK Topics</span></div>
       <div class="sh-stat"><b>${exp}</b><span>Expected PYQ</span></div>
       <div class="sh-stat"><b>${ver}</b><span>✔ Verified (2+ sources)</span></div>
-      <div class="sh-stat"><b id="heroUnseen">${unseenCount(sh)}</b><span>🆕 NEW / Unseen</span></div>
+      <div class="sh-stat"><b>${newCount(sh)}</b><span>🆕 New (24 ghante)</span></div>
     </div>
     ${sh.levels?'<div class="sh-levels">'+sh.levels.map(l=>`<span class="sh-lvl">${l.name}: <b>${l.level}</b></span>`).join('')+'</div>':''}
     <div class="sh-actions">
@@ -445,7 +459,7 @@ function shiftPage(date,shift,noPush){sessionStorage.setItem('rrView',JSON.strin
   </div>
   ${sh.analysis?`<div class="analysis-card"><h3>📊 Shift Analysis — Pattern</h3><p>${hl(sh.analysis)}</p></div>`:''}
   <div class="cat-chips" id="catChips">${chips.map(c=>`<button class="cat-chip ${c.name==='All'?'on':''}" data-cat="${c.name}" style="${c.name==='All'?'background:'+c.color:''}" onclick="setCat('${c.name}','${c.color}')">${c.hi} <span class="n" ${c.name==='__unseen'?'id="unseenCnt"':''}>(${c.n})</span></button>`).join('')}</div>
-  <div class="seen-row"><span class="hint">🆕 NEW badge = ye sawal abhi tak nahi dekha. Scroll karke dekhne ya quiz me aane par badge hat jayega.</span><button class="mark-seen" onclick="markAllSeen()">✓ Sab seen mark karo</button></div>
+  <div class="seen-row"><span class="hint">🆕 NEW = pichhle 24 ghante me add hua sawal (dekhne par bhi rahega). 👁 Unseen = abhi tak nahi dekha. ✅ Real = 3+ source ya candidate-confirmed pakke sawal.</span><button class="mark-seen" onclick="markAllSeen()">✓ Sab seen mark karo</button></div>
   <input class="q-search" id="qSearch" type="search" placeholder="🔍 Sawal / topic khojo..." oninput="window._q=this.value;renderQs()">
   <div id="qs"></div>`;
   renderQs(); window.scrollTo(0,0);
@@ -456,16 +470,16 @@ function setCat(name,color){window._cat=name;
 }
 function renderQs(){
   const sh=window._sh,f=(window._q||'').toLowerCase(),cat=window._cat||'All';
-  const list=sh.questions.map((q,i)=>({q,i,c:catOf(q),id:qid(sh,q),unseen:!isSeen(sh,q)})).filter(x=>(cat==='All'||(cat==='__unseen'?x.unseen:x.c.name===cat))&&(!f||JSON.stringify(x.q).toLowerCase().includes(f)));
-  if(!list.length){document.getElementById('qs').innerHTML='<div class="analysis-card"><p>'+(cat==='__unseen'?'🎉 Koi unseen sawal nahi hai — sab dekh liye!':'Koi sawal nahi mila.')+'</p></div>';return}
+  const list=sh.questions.map((q,i)=>({q,i,c:catOf(q),id:qid(sh,q),unseen:!isSeen(sh,q),isNew:isNewQ(q),hard:isHardQ(q),real:isRealQ(q)})).filter(x=>(cat==='All'||(cat==='__unseen'?x.unseen:cat==='__new'?x.isNew:cat==='__hard'?x.hard:cat==='__real'?x.real:x.c.name===cat))&&(!f||JSON.stringify(x.q).toLowerCase().includes(f)));
+  if(!list.length){document.getElementById('qs').innerHTML='<div class="analysis-card"><p>'+(cat==='__unseen'?'🎉 Koi unseen sawal nahi hai — sab dekh liye!':cat==='__new'?'Pichhle 24 ghante me koi naya sawal add nahi hua.':'Koi sawal nahi mila.')+'</p></div>';return}
   let html='',lastCat='';
-  list.forEach(({q,i,c,id,unseen})=>{
-    if((cat==='All'||cat==='__unseen')&&c.name!==lastCat){lastCat=c.name;const n=list.filter(x=>x.c.name===c.name).length;
+  list.forEach(({q,i,c,id,unseen,isNew,hard})=>{
+    if((cat==='All'||cat.startsWith('__'))&&c.name!==lastCat){lastCat=c.name;const n=list.filter(x=>x.c.name===c.name).length;
       html+=`<div class="cat-head"><div class="ic" style="background:${c.color}">${c.icon}</div><div><h3 style="color:${c.color}">${c.hi} <span style="font-size:15px">(${c.name})</span></h3><div class="cnt">${n} sawal</div></div><div class="bar" style="background:${c.color}"></div></div>`;}
     const correct=q.options.findIndex(o=>q.answer.startsWith(o.slice(0,3)));
     const v=q.verify||2;
     html+=`<div class="qcard ${unseen?'unseen':''}" data-qid="${id}" style="--cat:${c.color};--catbg:${c.bg}">
-    <div class="q-top"><div class="q-num">${i+1}</div><span class="q-topic">${c.icon} ${esc(q.topic)}</span>${unseen?'<span class="q-new">🆕 NEW</span>':''}<span class="q-verify ${v>=2?'':'low'}">${v>=2?'✔ Verified ('+v+' sources)':'⚠ Verify '+v}</span></div>
+    <div class="q-top"><div class="q-num">${i+1}</div><span class="q-topic">${c.icon} ${esc(q.topic)}</span>${isNew?'<span class="q-new">🆕 NEW</span>':''}${unseen?'<span class="q-unseen-badge">👁 Unseen</span>':''}${hard?'<span class="q-hard-badge">🔥 Hard</span>':''}<span class="q-verify ${v>=2?'':'low'}">${v>=2?'✔ Verified ('+v+' sources)':'⚠ Verify '+v}</span></div>
     <div class="q-text">${esc(q.question)}</div>
     <div class="q-opts">${q.options.map((o,oi)=>{const m=o.match(/^\(([a-dA-D])\)\s*(.*)$/);const ltr=m?m[1]:String.fromCharCode(97+oi);const txt=m?m[2]:o;
       return `<div class="q-opt ${oi===correct?'right':''}"><span class="ltr">${ltr}</span><span>${esc(txt)}</span>${oi===correct?'<span class="tick">✔</span>':''}</div>`}).join('')}</div>
@@ -491,7 +505,7 @@ function renderTest(){var mb=document.getElementById('menuBtn');if(mb)mb.style.d
   <div class="quiz-top"><b>${window._sh.date} — ${window._sh.shift} Quiz</b><span class="quiz-timer" id="qtimer">00:00</span></div>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
   <div class="quiz-meta"><span class="quiz-qno">Question ${T.i+1} / ${total}</span><span>Answered: ${answered}</span><span>Remaining: ${total-answered}</span></div>
-    <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>${_wasUnseen?' <span class="q-new">🆕 NEW</span>':''}
+    <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>${isNewQ(q)?' <span class="q-new">🆕 NEW</span>':''}${_wasUnseen?' <span class="q-unseen-badge">👁 Unseen</span>':''}${isHardQ(q)?' <span class="q-hard-badge">🔥 Hard</span>':''}
   <div class="question">${esc(q.question)}</div>
   ${q.options.map((o,oi)=>{
     const correct=q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)));
