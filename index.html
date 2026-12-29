@@ -505,7 +505,7 @@ function renderTest(){var mb=document.getElementById('menuBtn');if(mb)mb.style.d
   <div class="quiz-top"><b>${window._sh.date} — ${window._sh.shift} Quiz</b><span class="quiz-timer" id="qtimer">00:00</span></div>
   <div class="progress"><div style="width:${answered/total*100}%"></div></div>
   <div class="quiz-meta"><span class="quiz-qno">Question ${T.i+1} / ${total}</span><span>Answered: ${answered}</span><span>Remaining: ${total-answered}</span></div>
-    <div class="card"><span class="topic">${esc(q.topic)} • ✔ Verify (${q.verify||2} sources)</span>${isNewQ(q)?' <span class="q-new">🆕 NEW</span>':''}${_wasUnseen?' <span class="q-unseen-badge">👁 Unseen</span>':''}${isHardQ(q)?' <span class="q-hard-badge">🔥 Hard</span>':''}
+    <div class="card"><span class="topic">${T.ans[T.i]!==undefined?esc(q.topic)+' • ':''}प्रश्न ${T.i+1}/${total} • ✔ Verify (${q.verify||2} sources)</span>${isNewQ(q)?' <span class="q-new">🆕 NEW</span>':''}${_wasUnseen?' <span class="q-unseen-badge">👁 Unseen</span>':''}${isHardQ(q)?' <span class="q-hard-badge">🔥 Hard</span>':''}
   <div class="question">${esc(q.question)}</div>
   ${q.options.map((o,oi)=>{
     const correct=q.options.findIndex(x=>q.answer.startsWith(x.slice(0,3)));
