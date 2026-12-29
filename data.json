@@ -1,5 +1,5 @@
 {
- "updated": "29 December 2026, 10:30 PM IST",
+ "updated": "29 December 2026, 10:35 PM IST",
  "shifts": [
   {
    "date": "23 December 2026",
@@ -7798,6 +7798,29 @@
       "https://www.youtube.com/watch?v=m4mvyGPtgA0"
      ],
      "added": "2026-12-29T22:30:00+05:30"
+    },
+    {
+     "topic": "79वाँ BAFTA सर्वश्रेष्ठ फिल्म (BAFTA Best Film)",
+     "category": "Current Affairs",
+     "question": "79वें BAFTA पुरस्कार में सर्वश्रेष्ठ फिल्म का पुरस्कार किस फिल्म को मिला?",
+     "options": [
+      "(a) हैमनेट फिल्म को मिला",
+      "(b) वन बैटल आफ्टर अनदर को",
+      "(c) केपॉप डीमन हंटर्स को",
+      "(d) आई स्वेयर फिल्म को मिला"
+     ],
+     "answer": "(b) वन बैटल आफ्टर अनदर को",
+     "solution": "79वें BAFTA (फरवरी 2026, लंदन) में सर्वश्रेष्ठ फिल्म वन बैटल आफ्टर अनदर को मिली, कुल छह पुरस्कार जीते। हैमनेट के लिए जेसी बकली को सर्वश्रेष्ठ अभिनेत्री मिला — यही confusion है।",
+     "expected": [
+      "सर्वश्रेष्ठ निर्देशक का BAFTA पॉल थॉमस एंडरसन को मिला।",
+      "गोल्डन ग्लोब ड्रामा श्रेणी में हैमनेट जीती थी।"
+     ],
+     "verify": 2,
+     "sources": [
+      "https://www.youtube.com/watch?v=O0kMdPap1yk",
+      "https://www.youtube.com/watch?v=F9AriAsrqwU"
+     ],
+     "added": "2026-12-29T22:35:00+05:30"
     }
    ]
   }
