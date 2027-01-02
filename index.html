@@ -336,8 +336,8 @@ let DATA=null;
 function toggleTheme(){const b=document.body;b.classList.toggle('light');document.getElementById('themeBtn').textContent=b.classList.contains('light')?'Dark Theme':'Light Theme';try{localStorage.setItem('rrTheme',b.classList.contains('light')?'light':'dark')}catch(e){}}
 try{if(localStorage.getItem('rrTheme')==='dark'){document.body.classList.remove('light');document.getElementById('themeBtn').textContent='Light Theme'}}catch(e){}
 const EXAMS=[
- {img:'images/ntpc-gr.webp',name:'NTPC Graduate',sub:'CEN 06/2026 • CBT-1',live:true},
- {img:'images/ntpc-ug.webp',name:'NTPC Undergraduate',sub:'CEN 07/2026 • CBT-1',live:false},
+ {img:'images/ntpc-gr.webp',name:'NTPC Graduate',sub:'CEN 06/2026 • CBT-1',live:true,exam:'GR'},
+ {img:'images/ntpc-ug.webp',name:'NTPC Undergraduate',sub:'CEN 07/2026 • CBT-1',live:true,exam:'UG'},
  {img:'images/train.webp',name:'Group D',sub:'Level-1',live:false},
  {img:'images/train.webp',name:'ALP',sub:'Assistant Loco Pilot',live:false},
 ];
@@ -360,6 +360,11 @@ const GR_SHIFTS=[
  {date:'31 December 2026',shift:'Shift 1',live:true},
  {date:'31 December 2026',shift:'Shift 2',live:true},
  {date:'31 December 2026',shift:'Shift 3',live:true},
+];
+const UG_SHIFTS=[
+ {date:'2 January 2027',shift:'Shift 1',live:true},
+ {date:'2 January 2027',shift:'Shift 2',live:true},
+ {date:'2 January 2027',shift:'Shift 3',live:true},
 ];
 function hl(t){t=esc(t);t=t.replace(/\*\*([^*]+)\*\*/g,'<mark>$1</mark>');t=t.replace(/'([^']{2,40})'/g,"'<mark>$1</mark>'");t=t.replace(/(अनुच्छेद\s*\d+[A-Z]?|Article\s*\d+[A-Z]?|धारा\s*\d+|Section\s*\d+|\d{4})/g,'<mark>$1</mark>');return t}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -400,15 +405,15 @@ window.addEventListener('popstate',function(){
 });
 function home(noPush){sessionStorage.setItem('rrView',JSON.stringify({p:'home'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='flex';document.body.classList.remove('inner');if(!noPush)navPush('home');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<h2 class="page">Exam Chuno</h2><div class="exam-grid">`+EXAMS.map(e=>`
-    <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?'onclick="examPage()"':''}>
+    <div class="exam-card ${e.live?'live-card':'disabled'}" ${e.live?`onclick="examPage('${e.exam}')"`:''}>
       <img src="${e.img}" alt="${e.name}"><h2>${e.name}</h2><p>${e.sub}</p>
       <span class="badge ${e.live?'live':'soon'}">${e.live?'● LIVE — Sawal Update Ho Rahe Hain':'Coming Soon'}</span>
     </div>`).join('')+'</div>'
   window.scrollTo(0,0);syncNotifToggle();
 }
-function examPage(noPush){sessionStorage.setItem('rrView',JSON.stringify({p:'exam'}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
+function examPage(exam,noPush){if(exam===true){noPush=true;exam=window._exam}exam=exam||window._exam||'GR';window._exam=exam;sessionStorage.setItem('rrView',JSON.stringify({p:'exam',exam:exam}));var mb=document.getElementById('menuBtn');if(mb)mb.style.display='none';document.body.classList.add('inner');if(!noPush)navPush('exam');document.body.classList.remove('quiz');
   document.getElementById('app').innerHTML=`<button class="back" onclick="home()">← Wapas</button>
-  <h2 class="page">NTPC Graduate — Shifts</h2>`+GR_SHIFTS.map(s=>{
+  <h2 class="page">${exam==='UG'?'NTPC Undergraduate':'NTPC Graduate'} — Shifts</h2>`+(exam==='UG'?UG_SHIFTS:GR_SHIFTS).map(s=>{
     const found=DATA.shifts.find(x=>x.date===s.date&&x.shift===s.shift);
     const live=s.live&&found;
     return `<div class="shift-card ${live?'clickable':''}" ${live?`onclick="shiftPage('${s.date}','${s.shift}')"`:''}>
@@ -440,7 +445,7 @@ function shiftPage(date,shift,noPush){sessionStorage.setItem('rrView',JSON.strin
   .concat(hardCount(sh)?[{name:'__hard',hi:'🔥 Hard',color:'#991b1b',n:hardCount(sh)}]:[])
   .concat(realCount(sh)?[{name:'__real',hi:'✅ Real 3+ (pakke)',color:'#047857',n:realCount(sh)}]:[])
   .concat(CATS.filter(c=>counts[c.name]).map(c=>({name:c.name,hi:c.hi,color:c.color,n:counts[c.name]})));
-  document.getElementById('app').innerHTML=`<button class="back" onclick="examPage()">← Shifts</button>
+  window._exam=sh.exam||'GR';document.getElementById('app').innerHTML=`<button class="back" onclick="examPage('${window._exam}')">← Shifts</button>
   <div class="shift-hero">
     <div class="sh-date">📅 ${date}</div>
     <h2>${shift} — Shift Analysis</h2>
